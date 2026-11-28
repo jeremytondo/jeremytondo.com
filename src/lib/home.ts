@@ -3,7 +3,7 @@ import rehypeStringify from 'rehype-stringify';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
-import { classes, isElement, meaningful, text } from './hast.ts';
+import { classes, inlineContent, isElement, meaningful, PAREN_END, text, typography } from './hast.ts';
 import rehypeSectionize from './rehype-sectionize.ts';
 
 /**
@@ -55,6 +55,8 @@ export interface WorkEntry {
 }
 
 export interface Work {
+  /** The `##` heading's text. The page shows a prompt instead and keeps this for screen readers. */
+  titleHtml: string;
   /** Content between the `##` and the first entry. */
   introHtml: string;
   entries: WorkEntry[];
@@ -103,18 +105,6 @@ const levelOf = (section: Element): number => Number(section.properties?.dataLev
 
 const isList = (node: ElementContent): node is Element => isElement(node, 'ul') || isElement(node, 'ol');
 
-const BLOCK = /^(?:address|article|aside|blockquote|details|div|dl|figure|h[1-6]|hr|ol|p|pre|section|table|ul)$/;
-
-/**
- * A list item's inline content, whitespace included, or null when it holds
- * blocks (a nested list, several paragraphs). Loose lists wrap it in one <p>.
- */
-function inlineOf(item: Element): ElementContent[] | null {
-  const kids = meaningful(item.children);
-  const inline = kids.length === 1 && isElement(kids[0], 'p') ? kids[0].children : item.children;
-  return inline.some((n) => isElement(n) && BLOCK.test(n.tagName)) ? null : inline;
-}
-
 /** Inline content trimmed of whitespace-only text at either end. */
 function trimmed(nodes: ElementContent[]): ElementContent[] {
   let start = 0;
@@ -145,8 +135,6 @@ function children(section: Element) {
   const rest = section.children.slice(1).filter((n) => other.includes(n));
   return { entries, introHtml: toHtml(meaningful(rest)) };
 }
-
-const PAREN_END = /\s*\(([^()]+)\)\s*$/;
 
 /** `Title (stack)` → [title nodes, stack]. The parens must end the heading's last text. */
 function splitParen(heading: Element): [ElementContent[], string | null] {
@@ -185,7 +173,7 @@ function hero(section: Element): Hero {
   // Every item must be inline; otherwise the list stays a plain list.
   const [first] = rest;
   const meta: MetaLine[] = [];
-  const items = first && isList(first) ? first.children.filter((n) => isElement(n, 'li')).map(inlineOf) : [];
+  const items = first && isList(first) ? first.children.filter((n) => isElement(n, 'li')).map(inlineContent) : [];
   if (items.length && items.every((i) => i !== null)) {
     rest = rest.slice(1);
     for (const inline of items) meta.push(metaLine(inline!));
@@ -210,7 +198,7 @@ function workEntry(section: Element): WorkEntry {
 
   for (const node of meaningful(content)) {
     // A list with block content in any item isn't a row of pills: keep it as a list.
-    const items = isList(node) ? node.children.filter((n) => isElement(n, 'li')).map(inlineOf) : [];
+    const items = isList(node) ? node.children.filter((n) => isElement(n, 'li')).map(inlineContent) : [];
     if (items.length && items.every((i) => i !== null)) examples.push(...items.map((i) => example(i!)));
     else body.push(node);
   }
@@ -220,7 +208,7 @@ function workEntry(section: Element): WorkEntry {
 
 function work(section: Element): Work {
   const { entries, introHtml } = children(section);
-  return { introHtml, entries: entries.map(workEntry) };
+  return { titleHtml: toHtml(trimmed(parts(section).heading.children)), introHtml, entries: entries.map(workEntry) };
 }
 
 function nowItem(section: Element): NowItem {
@@ -247,6 +235,7 @@ export async function renderHome(markdown: string, options: HomeOptions): Promis
     .use(remarkRehype)
     .use(rehypeSectionize, { layouts: options.layouts });
   const tree = (await processor.run(processor.parse(markdown))) as Root;
+  typography(tree);
 
   const home: HomeContent = { hero: null, work: null, now: null, contactHtml: null, extra: [] };
   const preamble: ElementContent[] = [];

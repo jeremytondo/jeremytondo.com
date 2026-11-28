@@ -5,9 +5,10 @@ Astro static site. The home page is generated from [`home.md`](home.md), and the
 
 ```
 dist/
-  index.html                       ← home page (Night Shift design)
+  index.html                       ← home page
   resume/index.html
   resume/jeremytondo-resume.pdf   ← stable URL; never rename
+  404.html                         ← served for unknown paths
 ```
 
 ## Editing the resume
@@ -17,39 +18,46 @@ syntax. Layout comes from heading position, so headings can be reworded freely:
 
 | Markdown | Rendered as |
 | --- | --- |
-| `#` (1st) + bold line + `a \| b \| c` line + paragraph | Masthead: name, tagline, contact column, summary |
-| 1st `##` with `###` children | Tinted 2×2 "What I Do" panel |
-| 2nd `##` with `- **Org** - Role; Role (dates)` items | Org / roles / dates grid |
-| 3rd `##` with `### Org (dates)` → `**Role**` → bullets | Experience entries; starts page 2 in print |
+| `#` (1st) + bold line + `a \| b \| c` line + paragraph | Masthead: name, tagline, contact lines (emails and URLs become links), summary, Download PDF button |
+| 1st `##` with `###` children | "What I do" panel, 2 × 2 when there's room (one column on phones and narrow tablets) |
+| 2nd `##` with `### Org (dates)` → `**Role**` → bullets | Experience entries |
+| 3rd and 5th `##` with `- **Org** - Role (dates)` items | Org / role / dates rows ("Where else I've been", "Education") |
+| 4th `##` | Paragraph and bullets ("Side projects") |
 | Any further `##` | Default stacked section |
 
 Lines that don't match a pattern render as plain text; the build never fails on content.
-Positions are mapped in `src/site.config.ts` (`sectionLayouts`), alongside the page title,
-meta description, LinkedIn URL and PDF filename.
+Year ranges get an en dash and apostrophes curl at build time, so `resume.md` can stay plain
+(`2014-present`, `I've`). Positions are mapped in `src/site.config.ts`
+(`resume.sectionLayouts`), alongside the page title, meta description and PDF filename.
+
+The PDF is two Letter pages (`resume.pages`). Page 2 starts at `resume.pageBreak` in
+`src/site.config.ts` (today: before Google's second role), with a running head and a "Google
+continued" line. If an edit changes the page count, the build fails, so CI never deploys a
+resume that doesn't fit: trim the text or move the break.
 
 ## Editing the home page
 
 Edit `home.md` and push to `main`. Same rules as the resume: plain markdown, no front matter or
-custom syntax, and layout comes from heading position, so headings and entries can be reworded
-or reordered freely:
+custom syntax, apostrophes curl at build time, and layout comes from heading position, so
+headings and entries can be reworded or reordered freely:
 
 | Markdown | Rendered as |
 | --- | --- |
 | `#` line | Hero headline |
 | Paragraph right after `#` | Lede under the headline; the template adds the blinking cursor at its end (or after the headline if there's no lede) |
-| List right after those, items `key: value` | Meta lines (`role`, `at`, `uptime`) |
-| 1st `##` | Work log; the heading text isn't shown, the template prints `$ git log --selected` and the entry count |
+| List right after those, items `key: value` | Meta lines (today `me`, `at`, `uptime`) |
+| 1st `##` | Work log; the page shows `$ git log --selected` and the entry count instead of the heading, which screen readers still get |
 | `### Title` under the 1st `##` | One entry |
 | Paragraph under an entry | One-liner |
 | List under an entry | Example pills: a linked item is a link pill, a plain item (`internal only`) a muted pill; no list, no pills |
-| 2nd `##` with one `### [Title](url) (stack)` | Now building panel: title links to the repo, the `·`-separated stack in the parentheses is listed one per line, paragraph is the body |
-| 3rd `##` | Contact line; a link in it renders in the accent color |
+| 2nd `##` with one `### [Title](url) (stack)` | Now building panel: the title and a "view on github" line link to the repo, the `·`-separated stack in the parentheses shows as pills, paragraph is the body |
+| 3rd `##` | Contact line above the footer; a link in it gets an accent underline |
 | Any further `##` | Plain heading and text |
 
 Lines that don't match a pattern render as plain text; the build never fails on content. The
-terminal prompts, the `● now building` label, the header nav, footer links and note live in
-the templates (`src/components/`); positions, the page title and description, email, LinkedIn
-and GitHub URLs live in `src/site.config.ts` (`home`).
+terminal prompts, the `● now building` label, the header nav and footer links live in
+the templates (`src/components/`); positions and the page title and description live in
+`src/site.config.ts` (`home`), next to the email, LinkedIn and GitHub URLs both pages share.
 
 ## How it works
 
@@ -58,14 +66,22 @@ and GitHub URLs live in `src/site.config.ts` (`home`).
 - `src/lib/rehype-resume.ts` splits existing patterns (`(dates)`, `Org - Role`, `a | b`) into
   elements the CSS can place.
 - `src/lib/home.ts` reads the same sections from `home.md` into data for the home page
-  components in `src/components/`; `src/styles/home.css` is the port of the **Night Shift**
-  design (jeremytondo.com Portfolio canvas). Geist and Geist Mono are self-hosted via
-  `@fontsource-variable`, and the page ships no JavaScript.
-- `src/styles/resume.css` is the port of the **D3** design (Resume Template canvas), including
-  `@page` / print rules for Letter paper.
+  components in `src/components/`, styled by `src/styles/home.css`. Geist and Geist Mono are
+  self-hosted via `@fontsource-variable`, and no page ships JavaScript.
+- `src/lib/hast.ts` holds the helpers both pipelines share, including the typography pass.
+- `src/styles/base.css` holds the shared color and type tokens, links, and the site header and
+  footer.
+- `src/styles/resume.css` styles the resume: dark on screen, light in print, with `@page`
+  rules for Letter paper.
 - `scripts/build-pdf.mjs` runs after `astro build`: it serves `dist/`, prints `/resume/` with
   headless Chromium (Playwright) and writes the PDF. The text stays selectable for ATS
-  parsing. It warns if the PDF runs past 2 pages.
+  parsing. It fails the build if the PDF isn't exactly `resume.pages` long.
+- `src/pages/sitemap.xml.ts` writes `/sitemap.xml` (the two pages and the PDF; add new pages
+  there), and `public/robots.txt` points to it.
+- `scripts/make-images.mjs` (`npm run images`) draws the link-preview card
+  (`public/og.png`) and the home-screen icon (`public/apple-touch-icon.png`) in the site's
+  fonts and colors. Run it after changing the name or role in `src/site.config.ts` or the
+  favicon, and commit the PNGs.
 
 ## Commands
 
@@ -90,7 +106,10 @@ tailscale serve --https=8443 off                          # to stop
 ## Deploy: Cloudflare Workers
 
 The site deploys as a static-assets Worker (no Worker code). [`wrangler.jsonc`](wrangler.jsonc)
-points Cloudflare at `dist/`, and `public/_headers` sets the security headers.
+points Cloudflare at `dist/` and serves `404.html` for unknown paths. `public/_headers` sets
+the security headers (the CSP allows no inline scripts or styles, so `astro.config.mjs` keeps
+CSS in files) and long-lived caching for the hashed files in `/_astro/`. The PDF is served without the CSP, so
+browsers' built-in PDF viewers can open it (the Download PDF button opens it in a new tab).
 
 GitHub Actions builds and deploys it ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 Cloudflare's own Workers Builds can't run the PDF step: its image lacks Chromium's system

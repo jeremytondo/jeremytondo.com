@@ -12,7 +12,9 @@
   // Per-version and per-branch preview URLs, which CI uploads for each PR.
   "preview_urls": true,
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with a 404 status.
+    "not_found_handling": "404-page"
   },
   // `npm run preview`: same port as `npm run dev`, localhost only (see README → Tailscale).
   "dev": {

@@ -1,23 +1,42 @@
 ---
 interface Props {
-  /** In-page anchors that exist, so the nav never links to a missing section. */
-  anchors: { work: boolean; now: boolean };
+  /**
+   * The folder this page sits in, shown after the site name like a shell path
+   * (`~/jeremytondo/resume`). The site name links home. Omit on the home page.
+   */
+  folder?: 'resume';
 }
 
-const { anchors } = Astro.props;
+const { folder } = Astro.props;
+// The path already says which page you're on, so the nav skips a link to it.
+// Every page ends in a footer with id="contact".
 const links = [
-  anchors.work && { label: 'work', href: '#work' },
-  anchors.now && { label: 'now', href: '#now' },
-  { label: 'resume', href: '/resume/' },
+  folder !== 'resume' && { label: 'resume', href: '/resume/' },
   { label: 'contact', href: '#contact' },
 ].filter((link) => !!link);
 ---
 
 <header class="site-header">
-  <a class="site-header__home" href="/"><span class="site-header__tilde">~/</span>jeremy-margaritondo</a>
+  <p class="site-header__path">
+    <a class="site-header__home" href="/"><span class="site-header__tilde">~/</span>jeremytondo</a>
+    {
+      folder && (
+        <>
+          <span class="site-header__sep">/</span>
+          <span class="site-header__folder" aria-current="page">{folder}</span>
+        </>
+      )
+    }
+  </p>
   <nav class="site-header__nav" aria-label="Primary">
     <ul>
-      {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href}>{link.label}</a>
+          </li>
+        ))
+      }
     </ul>
   </nav>
 </header>

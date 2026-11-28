@@ -1,4 +1,4 @@
-import type { Element, ElementContent, Text } from 'hast';
+import type { Element, ElementContent, Root, Text } from 'hast';
 
 /** Small hast helpers shared by the resume and home page pattern passes. */
 
@@ -21,11 +21,46 @@ export const isElement = (node: ElementContent | undefined, tagName?: string): n
 
 export const allText = (nodes: ElementContent[]): nodes is Text[] => nodes.every((n) => n.type === 'text');
 
-/** A list item's inline content. Tight lists put it straight in <li>; loose ones wrap it in <p>. */
-export const listItemContent = (item: Element): ElementContent[] => {
-  const inline = meaningful(item.children);
-  return inline.length === 1 && isElement(inline[0], 'p') ? meaningful(inline[0].children) : inline;
-};
+const BLOCK = /^(?:address|article|aside|blockquote|details|div|dl|figure|h[1-6]|hr|ol|p|pre|section|table|ul)$/;
 
-/** `Title (dates)` → [title, dates]. */
-export const TRAILING_PAREN = /^(.*?\S)\s*\(([^()]+)\)\s*$/;
+/**
+ * A list item's inline content, whitespace included, or null when it holds
+ * blocks (a nested list, several paragraphs). Loose lists wrap it in one <p>.
+ */
+export function inlineContent(item: Element): ElementContent[] | null {
+  const kids = meaningful(item.children);
+  const inline = kids.length === 1 && isElement(kids[0], 'p') ? kids[0].children : item.children;
+  return inline.some((n) => isElement(n) && BLOCK.test(n.tagName)) ? null : inline;
+}
+
+/** `(…)` at the very end of a string: `Title (dates)`, `Title (stack)`. */
+export const PAREN_END = /\s*\(([^()]+)\)\s*$/;
+
+const YEARS = /\b(\d{4})-(\d{4}|present)\b/g;
+
+/**
+ * En dashes in year ranges and curly quotes, in text only (never in URLs or
+ * code), so the markdown can stay plain (`2014-present`, `I've`). A `'` that
+ * opens a word (after a space or an opening bracket) is a left quote, unless
+ * it abbreviates a year (`'90s`); every other `'` is an apostrophe.
+ */
+export function typography(tree: Root | Element) {
+  let previous = ' ';
+  const walk = (node: Root | Element) => {
+    for (const child of node.children) {
+      if (child.type === 'text') {
+        child.value = child.value
+          .replace(YEARS, '$1–$2')
+          .replace(/'/g, (_, offset: number, value: string) => {
+            const before = offset > 0 ? value[offset - 1] : previous;
+            const opens = /[\s([{“"–—-]/.test(before) && !/^'\d\ds/.test(value.slice(offset));
+            return opens ? '‘' : '’';
+          });
+        if (child.value) previous = child.value.at(-1)!;
+      } else if (child.type === 'element' && child.tagName !== 'code' && child.tagName !== 'pre') {
+        walk(child);
+      }
+    }
+  };
+  walk(tree);
+}

@@ -1,0 +1,22 @@
+---
+import Prompt from '../components/Prompt.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import '../styles/home.css';
+---
+
+<Base title={`Page not found | ${site.name}`} description="This page doesn’t exist.">
+  <div class="home">
+    <SiteHeader />
+    <main>
+      <section class="hero not-found">
+        <Prompt command="cd ./this-page" />
+        <h1 class="hero__headline">This page doesn’t exist.</h1>
+        <p class="hero__lede">It may have moved. Try the <a href="/">home page</a> or the <a href="/resume/">resume</a>.</p>
+      </section>
+    </main>
+    <SiteFooter />
+  </div>
+</Base>

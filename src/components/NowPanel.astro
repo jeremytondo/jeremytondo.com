@@ -1,13 +1,17 @@
 ---
 import type { Now } from '../lib/home';
+import Arrow from './Arrow.astro';
 
 interface Props {
   now: Now;
 }
 
 const { now } = Astro.props;
-/** `https://github.com/a/b/` → `github.com/a/b` for the link line. */
-const display = (href: string) => href.replace(/^[a-z]+:(\/\/)?/i, '').replace(/\/$/, '');
+/** `https://github.com/a/b` → `view on github`: short enough to never wrap, whatever the repo's name. */
+const linkLabel = (href: string) => {
+  const host = URL.parse(href)?.hostname.replace(/^www\./, '');
+  return host ? `view on ${host.split('.')[0]}` : 'view project';
+};
 /** `go · fedora bootc · mise` → one muted pill per tool, so the list never wraps mid-item. */
 const tools = (stack: string) => stack.split(/\s*[·,]\s*/).filter(Boolean);
 // With no `###` panel, the intro text still gets a panel of its own.
@@ -16,9 +20,9 @@ const items = now.items.length ? now.items : [null];
 
 {
   items.map((item, index) => (
-    <section class="now" id={index === 0 ? 'now' : undefined}>
+    <section class="now">
       <p class="now__label">
-        <span class="now__dot" aria-hidden="true">●</span> now building
+        <span class="now__dot" aria-hidden="true" /> now building
       </p>
       {index === 0 && now.introHtml && <div class="now__body prose" set:html={now.introHtml} />}
       {item && (
@@ -30,13 +34,13 @@ const items = now.items.length ? now.items : [null];
       {item?.stack && (
         <ul class="now__stack" aria-label="Stack">
           {tools(item.stack).map((tool) => (
-            <li class="chip chip--muted">{tool}</li>
+            <li class="pill pill--muted">{tool}</li>
           ))}
         </ul>
       )}
       {item?.href && (
         <a class="now__link" href={item.href}>
-          {display(item.href)} <span aria-hidden="true">↗</span>
+          {linkLabel(item.href)} <Arrow />
         </a>
       )}
     </section>

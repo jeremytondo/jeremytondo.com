@@ -1,10 +1,9 @@
 ---
-import '@fontsource-variable/geist';
-import '@fontsource-variable/geist-mono';
 import markdown from '../../home.md?raw';
 import ExtraSection from '../components/ExtraSection.astro';
 import Hero from '../components/Hero.astro';
 import NowPanel from '../components/NowPanel.astro';
+import Prompt from '../components/Prompt.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import WorkLog from '../components/WorkLog.astro';
@@ -18,13 +17,21 @@ const home = await renderHome(markdown, { layouts: site.home.sectionLayouts });
 
 <Base title={site.home.title} description={site.home.description} path="/">
   <div class="home">
-    <SiteHeader anchors={{ work: !!home.work, now: !!home.now }} />
+    <SiteHeader />
     <main>
       {home.hero && <Hero hero={home.hero} />}
       {home.work && <WorkLog work={home.work} />}
       {home.now && <NowPanel now={home.now} />}
       {home.extra.map((section) => <ExtraSection section={section} />)}
+      {
+        home.contactHtml && (
+          <section class="contact-cta" aria-label="Contact">
+            <Prompt command="contact --jeremy" />
+            <div class="contact-line" set:html={home.contactHtml} />
+          </section>
+        )
+      }
     </main>
-    <SiteFooter contactHtml={home.contactHtml} />
+    <SiteFooter />
   </div>
 </Base>

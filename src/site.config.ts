@@ -5,16 +5,17 @@
 export const site = {
   url: 'https://jeremytondo.com',
   name: 'Jeremy Margaritondo',
-  tagline: 'Creative Technologist & Leader',
+  /** Used for the share card and its alt text. */
+  role: 'Creative technologist and leader',
   linkedin: 'https://www.linkedin.com/in/jeremytondo/',
   github: 'https://github.com/jeremytondo',
-  email: 'jmargari@gmail.com',
+  email: 'jeremy@tondo.email',
 
   home: {
     title: 'Jeremy Margaritondo | Creative Technologist & Leader',
     description:
       'Creative technologist and leader. 25+ years turning ambitious ideas into products and experiences used by more than a billion people.',
-    /** Same idea as `sectionLayouts` below, for home.md. */
+    /** Same idea as `resume.sectionLayouts`, for home.md. */
     sectionLayouts: {
       1: ['hero'],
       2: ['work', 'now', 'contact'],
@@ -22,21 +23,30 @@ export const site = {
   },
 
   resume: {
-    title: 'Jeremy Margaritondo — Resume',
+    title: 'Resume | Jeremy Margaritondo',
     description:
       'Creative technologist and leader: 25+ years building teams and products, most recently as Senior UX Engineering Manager at Google.',
     // Published at /resume/<pdfFilename>. This URL is shared externally — never rename it.
     pdfFilename: 'jeremytondo-resume.pdf',
+    /**
+     * Where the printed resume moves on to page 2, by position: before the
+     * second role (index 1) of the first entry (index 0) in the experience
+     * section. Page 2 then opens with a running head and "Google continued".
+     * Move this if resume.md grows or shrinks enough to shift the break.
+     */
+    pageBreak: { layout: 'experience', entry: 0, role: 1 },
+    /** The PDF must come out at exactly this many pages, or the build fails. */
+    pages: 2,
+    /**
+     * How each heading-level section is laid out, by position (not by text), so
+     * rewording a heading never breaks styling. Index 0 is the first heading of
+     * that level in resume.md. Sections past the end of a list use the default
+     * layout.
+     */
+    sectionLayouts: {
+      1: ['masthead'],
+      // What I do, What I've accomplished, Where else I've been, Side projects, Education.
+      2: ['skills', 'experience', 'timeline', 'projects', 'timeline'],
+    } as Record<number, string[]>,
   },
-
-  /**
-   * How each heading-level section is laid out, by position (not by text), so
-   * rewording a heading never breaks styling. Index 0 is the first heading of
-   * that level in resume.md. Sections past the end of a list use the default
-   * layout.
-   */
-  sectionLayouts: {
-    1: ['masthead'],
-    2: ['skills', 'timeline', 'experience'],
-  } as Record<number, string[]>,
 } as const;

@@ -1,12 +1,30 @@
 ---
-/** A terminal prompt line: an accent `$` and the command. */
+/**
+ * A terminal prompt line: an accent `$` and the command. With `label` (HTML),
+ * screen readers hear the label instead of the command, e.g. "Selected work"
+ * rather than "git log --selected".
+ */
 interface Props {
   command: string;
   as?: 'p' | 'h2';
   id?: string;
+  label?: string;
 }
 
-const { command, as: Tag = 'p', id } = Astro.props;
+const { command, as: Tag = 'p', id, label } = Astro.props;
 ---
 
-<Tag class="prompt" id={id}><span class="prompt__sigil" aria-hidden="true">$</span> {command}</Tag>
+{
+  label ? (
+    <Tag class="prompt" id={id}>
+      <span class="visually-hidden" set:html={label} />
+      <span aria-hidden="true">
+        <span class="prompt__sigil">$</span> {command}
+      </span>
+    </Tag>
+  ) : (
+    <Tag class="prompt" id={id}>
+      <span class="prompt__sigil" aria-hidden="true">$</span> {command}
+    </Tag>
+  )
+}

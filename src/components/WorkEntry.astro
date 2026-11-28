@@ -1,6 +1,6 @@
 ---
 import type { WorkEntry } from '../lib/home';
-import ExampleChip from './ExampleChip.astro';
+import ExamplePill from './ExamplePill.astro';
 
 interface Props {
   entry: WorkEntry;
@@ -17,7 +17,7 @@ const { entry } = Astro.props;
       <ul class="entry__examples">
         {entry.examples.map((example) => (
           <li>
-            <ExampleChip example={example} />
+            <ExamplePill example={example} />
           </li>
         ))}
       </ul>
