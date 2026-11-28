@@ -11,7 +11,7 @@ import { site } from '../src/site.config.ts';
 
 const DIST = resolve('dist');
 const OUT = join(DIST, 'resume', site.resume.pdfFilename);
-const EXPECTED_PAGES = 2;
+const EXPECTED_PAGES = site.resume.pages;
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -65,8 +65,12 @@ try {
   });
   const pages = readFileSync(OUT, 'latin1').match(/\/Type\s*\/Page(?!s)/g)?.length ?? 0;
   console.log(`PDF written: ${OUT} (${pages} pages)`);
-  if (pages > EXPECTED_PAGES) {
-    console.warn(`⚠ Resume PDF runs to ${pages} pages (design is ${EXPECTED_PAGES}); trim resume.md or tighten print CSS.`);
+  if (pages !== EXPECTED_PAGES) {
+    // Fail the build (and CI) rather than publish a resume that doesn't fit the design.
+    console.error(
+      `✖ Resume PDF is ${pages} pages; it must be ${EXPECTED_PAGES}. Trim resume.md, or move resume.pageBreak in src/site.config.ts.`,
+    );
+    process.exitCode = 1;
   }
 } finally {
   await browser.close();

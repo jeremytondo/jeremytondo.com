@@ -1,32 +1,10 @@
 /*
- * Port of the "Night Shift" home page (Signal Blue accent) from the design
- * canvas. Dark only. Tokens are set on :root only when the home page is
- * rendered, so the resume keeps its own palette.
+ * The home page: a terminal-flavored portfolio, dark only. Tokens, links and
+ * the site header and footer live in base.css.
  */
 
 :root:has(.home) {
-  --bg: #0e0f11;
-  --surface: #131518;
-  --line: #2a2d32;
-  --text: #e8e6e1;
-  --chip: #c9ccd1;
-  --body: #a9acb2;
-  --muted: #8e9197;
-  --accent: #8ab4ff;
-
-  --sans: 'Geist Variable', system-ui, sans-serif;
-  --mono: 'Geist Mono Variable', ui-monospace, monospace;
-  --gutter: clamp(20px, 5vw, 56px);
   --section-gap: clamp(72px, 9vw, 128px);
-
-  color-scheme: dark;
-  background: var(--bg);
-}
-
-body:has(.home) {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
 }
 
 .home {
@@ -45,24 +23,11 @@ body:has(.home) {
   list-style: none;
 }
 
-.home a {
-  color: var(--text);
-  text-decoration: none;
-}
-.home a:hover {
-  color: var(--accent);
-}
-.home a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
 /* ---- Shared: prompts, plain content ---- */
 
 .prompt {
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--muted);
 }
@@ -72,7 +37,7 @@ body:has(.home) {
 }
 
 .prose {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--body);
 }
@@ -84,29 +49,6 @@ body:has(.home) {
 }
 .prose a:hover {
   text-decoration: underline;
-}
-
-/* ---- Header ---- */
-
-.site-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px 32px;
-  padding: 28px 0;
-  font-family: var(--mono);
-  font-size: 13px;
-}
-
-.site-header__tilde {
-  color: var(--muted);
-}
-
-.site-header__nav ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
 }
 
 /* ---- Hero ---- */
@@ -121,7 +63,7 @@ body:has(.home) {
 
 .hero__headline {
   max-width: 1060px;
-  font-size: clamp(40px, 5.8vw, 84px);
+  font-size: clamp(2.5rem, 5.8vw, 5.25rem);
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.035em;
@@ -132,7 +74,7 @@ body:has(.home) {
 .hero__lede {
   max-width: 38ch;
   margin-top: 28px;
-  font-size: clamp(20px, 2.3vw, 30px);
+  font-size: clamp(1.25rem, 2.3vw, 1.875rem);
   line-height: 1.35;
   letter-spacing: -0.015em;
   color: var(--body);
@@ -178,7 +120,7 @@ body:has(.home) {
   gap: 12px 40px;
   margin-top: 48px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
@@ -221,12 +163,12 @@ body:has(.home) {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
 .work__head .prompt {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .work__intro {
@@ -241,7 +183,7 @@ body:has(.home) {
 }
 
 .entry__title {
-  font-size: clamp(22px, 2.2vw, 28px);
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
   font-weight: 500;
   letter-spacing: -0.02em;
 }
@@ -249,7 +191,7 @@ body:has(.home) {
 .entry__body {
   max-width: 65ch;
   margin-top: 6px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.55;
 }
 
@@ -260,7 +202,7 @@ body:has(.home) {
   margin-top: 16px;
 }
 
-.home .chip {
+.home .pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5ch;
@@ -270,22 +212,22 @@ body:has(.home) {
   border: 1px solid var(--line);
   border-radius: 999px;
   font-family: var(--mono);
-  font-size: 12px;
-  color: var(--chip);
+  font-size: 0.75rem;
+  color: var(--pill);
   /* A long label wraps inside the pill rather than overflowing on phones. */
   overflow-wrap: anywhere;
   transition:
     border-color 0.2s ease,
     color 0.2s ease;
 }
-.home a.chip:hover {
+.home a.pill:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
-.home a.chip:focus-visible {
+.home a.pill:focus-visible {
   border-radius: 999px;
 }
-.home .chip--muted {
+.home .pill--muted {
   color: var(--muted);
 }
 
@@ -295,7 +237,7 @@ body:has(.home) {
    and the panel's text lines up with the rest of the page on desktop. */
 .now {
   margin-bottom: clamp(48px, 5vw, 72px);
-  padding: 40px;
+  padding: clamp(20px, 5vw, 40px);
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface);
@@ -304,17 +246,21 @@ body:has(.home) {
 .now__label {
   margin-bottom: 16px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
 .now__dot {
-  color: var(--accent);
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .now__title {
   margin-bottom: 12px;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 500;
   letter-spacing: -0.03em;
 }
@@ -341,7 +287,7 @@ body:has(.home) {
   min-height: 44px;
   margin-top: 8px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--accent);
   overflow-wrap: anywhere;
 }
@@ -357,25 +303,24 @@ body:has(.home) {
 
 .extra__title {
   margin-bottom: 16px;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
   font-weight: 500;
   letter-spacing: -0.03em;
 }
 
-/* ---- Footer ---- */
+/* ---- Contact: the closing line, just above the footer (base.css) ---- */
 
-.site-footer {
-  padding: clamp(48px, 6vw, 72px) 0 36px;
-  border-top: 1px solid var(--line);
+.contact-cta {
+  padding: clamp(48px, 6vw, 72px) 0 var(--section-gap);
 }
 
-.site-footer .prompt {
+.contact-cta .prompt {
   margin-bottom: 20px;
 }
 
 /* Smaller than the hero, so the hero stays the one display-size moment. */
 .contact-line {
-  font-size: clamp(36px, 4.4vw, 56px);
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -406,27 +351,15 @@ body:has(.home) {
   color: var(--accent);
 }
 
-.site-footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px 32px;
-  margin-top: 64px;
-  font-family: var(--mono);
-  font-size: 13px;
-}
+/* ---- 404 ---- */
 
-.site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
+.not-found .hero__lede a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.14em;
 }
-
-.site-footer__links a {
-  display: inline-flex;
-  gap: 0.5ch;
-}
-
-.site-footer__note {
-  color: var(--muted);
+.not-found .hero__lede a:hover {
+  color: var(--accent);
 }

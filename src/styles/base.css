@@ -1,14 +1,25 @@
+/*
+ * Shared by every page: the color and type tokens (dark, with a blue accent),
+ * the reset, links, and the site header and footer. Page styles live in
+ * home.css and resume.css; resume.css swaps the tokens for light ones in print.
+ */
+
 :root {
-  --font: 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
-  --accent: #2563a6;
-  --accent-hover: #1b4a7d;
-  --tint: #f1f5fa;
-  --ink: #1a1a1a;
-  --text: #2a2a2a;
-  --muted: #555555;
-  --paper: #ffffff;
-  --desk: #e9edf2;
-  color-scheme: light;
+  --bg: #0e0f11;
+  --surface: #131518;
+  --line: #2a2d32;
+  --text: #e8e6e1;
+  --pill: #c9ccd1;
+  --body: #a9acb2;
+  --muted: #8e9197;
+  --accent: #8ab4ff;
+
+  --sans: 'Geist Variable', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --gutter: clamp(20px, 5vw, 56px);
+
+  color-scheme: dark;
+  background: var(--bg);
 }
 
 *,
@@ -24,16 +35,117 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font);
-  font-optical-sizing: auto;
+  font-family: var(--sans);
   color: var(--text);
-  background: var(--paper);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
+/* Links are plain text that turns accent on hover; components add underlines where needed. */
 a {
-  color: var(--accent);
+  color: var(--text);
+  text-decoration: none;
 }
 a:hover {
-  color: var(--accent-hover);
+  color: var(--accent);
+}
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The ↗ on external links (Arrow.astro), sized to the text around it. */
+.arrow {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+}
+
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Site header ---- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 32px;
+  padding: 28px 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.site-header :is(p, ul),
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header__tilde {
+  color: var(--muted);
+}
+
+/* Off the home page the site name reads as a shell path to the page:
+   ~/jeremytondo/resume. The name links home; the folder is where you are. */
+.site-header__sep {
+  color: var(--muted);
+}
+.site-header__folder {
+  color: var(--accent);
+}
+
+.site-header__nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Header and footer links are small mono text, so each gets a ~40px-tall tap
+   area: padding that the negative margin takes back out of the layout. The
+   24px gaps keep neighboring tap areas from overlapping when rows wrap. */
+:is(.site-header, .site-footer) a {
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+}
+
+/* ---- Site footer ---- */
+
+/* The same on every page, so the header's contact link always lands here. */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 32px;
+  padding: 28px 0 36px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5ch;
 }

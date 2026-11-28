@@ -2,59 +2,35 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderHome } from '../src/lib/home.ts';
+import { site } from '../src/site.config.ts';
 
-const layouts = { 1: ['hero'], 2: ['work', 'now', 'contact'] };
-const render = (md: string) => renderHome(md, { layouts });
+const render = (md: string) => renderHome(md, { layouts: site.home.sectionLayouts });
 
+// The real home.md is checked for shape only, so copy can be reworded or
+// reordered without touching this file. Exact output is tested on fixtures below.
 test('real home.md fills every part of the page', async () => {
   const source = readFileSync('home.md', 'utf8');
   assert.ok(!source.includes('—'), 'home.md has an em dash');
 
   const home = await render(source);
-  assert.equal(home.hero!.headlineHtml, 'Creative technologist and leader.');
-  assert.deepEqual(home.hero!.lede, [
-    'Turning ambitious ideas into products and experiences used by more than a billion people.',
-  ]);
-  assert.deepEqual(
-    home.hero!.meta.map((m) => [m.key, m.valueHtml]),
-    [
-      ['loc', 'chicago'],
-      ['at', 'google/sr-ux-eng-manager'],
-      ['uptime', '25y+'],
-    ],
-  );
-  assert.equal(home.hero!.restHtml, '');
+  assert.ok(home.hero, 'no hero');
+  assert.ok(home.hero.headlineHtml, 'no headline');
+  assert.ok(home.hero.lede.length > 0, 'no lede');
+  assert.ok(home.hero.meta.length > 0 && home.hero.meta.every((m) => m.key), 'meta lines are not all `key: value`');
+  assert.equal(home.hero.restHtml, '');
 
-  const entries = home.work!.entries;
-  assert.equal(entries.length, 7);
-  assert.deepEqual(entries.map((e) => e.titleHtml), [
-    'Interactive Doodles',
-    'Search easter eggs',
-    'Google brand sites',
-    'ARC: AI + Radical Creativity',
-    'Doodles platform',
-    'Marketing web standards',
-    'Stealth startup',
-  ]);
-  assert.match(entries[0].bodyHtml, /^<p>Led the UX engineering team/);
-  assert.deepEqual(entries[2].examples, [
-    { href: 'https://about.google', labelHtml: 'about.google' },
-    { href: 'https://blog.google', labelHtml: 'blog.google' },
-  ]);
-  assert.deepEqual(entries[3].examples, [{ href: null, labelHtml: 'internal only' }]);
-  assert.deepEqual(entries[4].examples, []);
-  assert.deepEqual(entries[6].examples, [{ href: null, labelHtml: 'coming soon' }]);
+  assert.ok(home.work && home.work.entries.length > 0, 'no work entries');
+  for (const entry of home.work.entries) {
+    assert.ok(entry.titleHtml, 'work entry without a title');
+    assert.ok(entry.bodyHtml.startsWith('<p>'), `${entry.titleHtml} has no one-liner`);
+  }
 
-  assert.deepEqual(home.now!.items.map(({ bodyHtml, ...rest }) => rest), [
-    { titleHtml: 'Atelier', href: 'https://github.com/jeremytondo/atelier', stack: 'go · fedora bootc · mise · tailscale · rex' },
-  ]);
-  assert.match(home.now!.items[0].bodyHtml, /^<p>My personal dev environment/);
+  assert.ok(home.now && home.now.items.length > 0, 'no now building panel');
+  for (const item of home.now.items) assert.ok(item.href && item.stack, `${item.titleHtml} has no link or stack`);
 
-  assert.equal(
-    home.contactHtml,
-    '<p>Working on something ambitious? <a href="mailto:jmargari@gmail.com">Let’s talk.</a></p>',
-  );
+  assert.match(home.contactHtml ?? '', /<a href="mailto:/);
   assert.deepEqual(home.extra, []);
+  assert.ok(!JSON.stringify(home).includes("'"), 'straight apostrophe left in the text');
 });
 
 test('sections map by position, not heading text, and entries follow markdown order', async () => {

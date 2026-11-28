@@ -1,5 +1,6 @@
 ---
 import type { Example } from '../lib/home';
+import Arrow from './Arrow.astro';
 
 interface Props {
   example: Example;
@@ -11,11 +12,11 @@ const external = example.href !== null && /^https?:\/\//.test(example.href);
 
 {
   example.href !== null ? (
-    <a class="chip" href={example.href}>
+    <a class="pill" href={example.href}>
       <Fragment set:html={example.labelHtml} />
-      {external && <span aria-hidden="true">↗</span>}
+      {external && <Arrow />}
     </a>
   ) : (
-    <span class="chip chip--muted" set:html={example.labelHtml} />
+    <span class="pill pill--muted" set:html={example.labelHtml} />
   )
 }
