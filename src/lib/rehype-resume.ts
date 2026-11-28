@@ -13,7 +13,8 @@ import { allText, classes, hasClass, inlineContent, isElement, meaningful, PAREN
  *   summary, then an optional download link.
  * - Headings ending in `(…)` → `<header>` with the title and a dates element.
  * - Timeline items `**Org** - Role; Role (dates)` → org / roles / dates.
- * - Bold-only paragraphs elsewhere → role labels.
+ * - Bold-only paragraphs elsewhere → role labels; `**Role** (dates)` → a role
+ *   label with its own dates.
  * - `pageBreak` → a print-only head where page 2 starts: a running head, plus
  *   a "continued" entry head when the break falls inside an entry.
  * - Typography: year ranges get an en dash, apostrophes curl.
@@ -200,10 +201,25 @@ function timeline(section: Element) {
   }
 }
 
+/** A paragraph that is one <strong> plus `(dates)`: `**Role** (2019-present)`. */
+function boldWithDates(node: ElementContent): { strong: Element; dates: string } | null {
+  if (!isElement(node, 'p')) return null;
+  const [strong, ...rest] = meaningful(node.children);
+  if (!isElement(strong, 'strong') || !rest.length || !allText(rest)) return null;
+  const match = /^\s*\(([^()]+)\)\s*$/.exec(rest.map((r) => r.value).join(''));
+  return match ? { strong, dates: match[1].trim() } : null;
+}
+
 function roleLabels(parent: Element) {
   parent.children = parent.children.map((node) => {
     const strong = boldOnly(node);
-    return strong ? el('p', 'role', strong.children) : node;
+    if (strong) return el('p', 'role', strong.children);
+    const dated = boldWithDates(node);
+    if (!dated) return node;
+    return el('p', ['role', 'role--dated'], [
+      el('span', 'role__title', dated.strong.children),
+      el('span', 'dates', [text(dated.dates)]),
+    ]);
   });
 }
 

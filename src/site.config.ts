@@ -11,6 +11,29 @@ export const site = {
   github: 'https://github.com/jeremytondo',
   email: 'jeremy@tondo.email',
 
+  /**
+   * Structured data (schema.org Person) emitted as JSON-LD on every indexed
+   * page, so search engines and AI tools can tell who the site is about.
+   * Invisible on the page. Location is left out on purpose (open to
+   * relocating). Keep in step with resume.md when the job changes —
+   * test/site.test.ts checks these names still appear there.
+   */
+  person: {
+    jobTitle: 'Senior UX Engineering Manager',
+    worksFor: { name: 'Google', url: 'https://about.google' },
+    alumniOf: 'Michigan State University',
+    knowsAbout: [
+      'UX engineering',
+      'Engineering management',
+      'Front-end development',
+      'Creative technology',
+      'Interactive experiences',
+      'Design systems',
+      'Web accessibility',
+      'AI-assisted software development',
+    ],
+  },
+
   home: {
     title: 'Jeremy Margaritondo | Creative Technologist & Leader',
     description:
