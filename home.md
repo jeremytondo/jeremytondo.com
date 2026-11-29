@@ -2,8 +2,8 @@
 
 Turning ambitious ideas into products and experiences used by more than a billion people.
 
-- me: Jeremy Margaritondo
-- at: Google
+- me: jeremy margaritondo
+- at: google
 - role: senior ux engineering manager
 - uptime: 25y+
 
