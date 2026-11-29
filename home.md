@@ -14,16 +14,17 @@ Turning ambitious ideas into products and experiences used by more than a billio
 Led the UX engineering team building Google’s playable, interactive Doodles.
 
 - [pac-man halloween 2025](https://doodles.google/doodle/pac-man-halloween-2025-edition/)
+- [most searched playground](https://searchplayground.google/)
 
 ### Search easter eggs
 
-Headed the team behind the hidden delights that surprise people inside Google Search results.
+Headed a team that built a number of the easter eggs hidden inside Google Search results.
 
 - [northern lights](https://www.google.com/search?q=northern+lights)
 
 ### Google brand sites
 
-Ran UX engineering for Brand Studio’s flagship sites, each with 20M+ monthly visitors.
+Ran engineering for Brand Studio’s flagship sites, each with 20M+ monthly visitors.
 
 - [about.google](https://about.google)
 - [blog.google](https://blog.google)
@@ -44,7 +45,7 @@ Co-led a program of talks, workshops, and Q&As on how AI can push creative work 
 
 ### Doodles platform
 
-Re-architected how Doodles reach web, iOS, Android, Chrome, and Pixel, with a CMS for artists.
+Re-architected how Doodles reach web, iOS, Android, Chrome, and Pixel, including a bespoke CMS for artists.
 
 ### Marketing web standards
 
