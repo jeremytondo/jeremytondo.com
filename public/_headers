@@ -7,6 +7,12 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The Markdown copy of the resume (for AI tools) points search engines at the
+# resume page, so the same resume isn't indexed twice.
+/resume.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://jeremytondo.com/resume/>; rel="canonical"
+
 # The PDF opens in the browser's viewer, which a page CSP (object-src 'none') can block.
 /resume/*.pdf
   ! Content-Security-Policy

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { structuredData, toJsonLd } from '../src/lib/structured-data.ts';
+import { lastModified } from '../src/lib/last-modified.ts';
 import { site } from '../src/site.config.ts';
 
 test('structured data still matches resume.md', () => {
@@ -26,4 +27,10 @@ test('JSON-LD can never close its script tag', () => {
   const json = toJsonLd({ x: '</script><b>' });
   assert.ok(!json.includes('<'));
   assert.deepEqual(JSON.parse(json), { x: '</script><b>' });
+});
+
+test('lastModified is a commit date, or null when it cannot be known', () => {
+  const date = lastModified(['resume.md']);
+  assert.ok(date === null || /^\d{4}-\d{2}-\d{2}$/.test(date), `unexpected ${date}`);
+  assert.equal(lastModified(['no-such-file.md']), null);
 });

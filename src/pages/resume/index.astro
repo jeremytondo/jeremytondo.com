@@ -19,6 +19,7 @@ const html = await renderResume(markdown, {
 
 <Base title={site.resume.title} description={site.resume.description} path="/resume/" type="profile">
   <link slot="head" rel="alternate" type="application/pdf" href={pdfHref} title="Resume (PDF)" />
+  <link slot="head" rel="alternate" type="text/markdown" href="/resume.md" title="Resume (Markdown)" />
   <div class="resume-page">
     <SiteHeader folder="resume" />
     <main class="resume" set:html={html} />
