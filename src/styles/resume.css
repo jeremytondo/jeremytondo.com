@@ -227,6 +227,18 @@
   color: var(--text);
 }
 
+/* A role with its own dates lines them up under the entry's dates. */
+.role--dated {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.role--dated .dates {
+  font-weight: 400;
+}
+
 .section--experience ul + .role,
 .section--experience ul + .page-head + .role {
   margin-top: 12px;
@@ -428,7 +440,8 @@
     font-size: 0.9375rem;
     letter-spacing: 0;
   }
-  .entry-head {
+  .entry-head,
+  .role--dated {
     flex-wrap: nowrap;
   }
   .resume ul:not(.timeline) {

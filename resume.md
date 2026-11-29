@@ -2,7 +2,7 @@
 
 **Creative Technologist & Leader**
 
-Chicago, IL | jeremy@tondo.email | linkedin.com/in/jeremytondo
+jeremy@tondo.email | linkedin.com/in/jeremytondo
 
 I'm a creative technologist and leader who turns ambitious ideas into products and experiences that have been used by more than a billion people. Over 25 years, from front-end engineer to Senior UX Engineering Manager at Google, I've built teams and brought product, engineering, and creative partners together to create work people love.
 
@@ -28,7 +28,7 @@ I help technical, creative, and business teams understand each other by connecti
 
 ### Google (2014-present)
 
-**Senior UX Engineering Manager**
+**Senior UX Engineering Manager** (2019-present)
 
 - Led Google's Brand Studio UX Engineering team, which built properties like about.google and blog.google, each serving more than 20 million monthly visitors.
 - Led a cross-team redesign of how Google serves Doodles across web, iOS, Android, Chrome, and Pixel, improving reliability and efficiency and adding a CMS for artists to preview and test assets before launch.
@@ -37,7 +37,7 @@ I help technical, creative, and business teams understand each other by connecti
 - Pioneered agentic coding across my teams, bringing AI into their development workflows and shaving months off the development of Search easter eggs and interactive Doodles.
 - Partnered with Google DeepMind and personally built an internal tool that uses an experimental AI model for video outpainting and logo removal, now used to help edit Google's annual Year in Search video.
 
-**Global Agency Technical Liaison Lead**
+**Global Agency Technical Liaison Lead** (2014-2019)
 
 - Founded and grew a global team that let Google Marketing launch agency-built sites meeting Google's design, engineering, security, and privacy standards.
 - Vetted and trained agencies and built an approval process marketers could easily follow; the program has supported thousands of launches and become a model for Google Security.

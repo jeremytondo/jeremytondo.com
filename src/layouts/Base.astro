@@ -2,6 +2,7 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/base.css';
+import { structuredData, toJsonLd } from '../lib/structured-data';
 import { site } from '../site.config';
 
 interface Props {
@@ -17,6 +18,9 @@ const canonical = path ? new URL(path, site.url).href : null;
 // The share card (public/og.png), made by scripts/make-images.mjs.
 const image = new URL('/og.png', site.url).href;
 const imageAlt = `${site.name}: ${site.role}`;
+// Only indexed pages carry structured data. A JSON-LD block is data, not a
+// running script, so the CSP's script-src 'none' doesn't apply to it.
+const jsonLd = canonical ? toJsonLd(structuredData({ url: canonical, title, description })) : null;
 ---
 
 <!doctype html>
@@ -46,6 +50,7 @@ const imageAlt = `${site.name}: ${site.role}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <meta name="twitter:image:alt" content={imageAlt} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
     <slot name="head" />
   </head>
   <body>

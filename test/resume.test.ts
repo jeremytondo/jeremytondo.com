@@ -46,6 +46,16 @@ test('page 2 starts before the chosen role, with a continued head', async () => 
   );
 });
 
+test('a role can carry its own dates, and still starts page 2', async () => {
+  const html = await render(
+    '# Name\n\nA | me@example.com\n\n## Skills\n\n## Exp\n\n### Org (2014-present)\n\n**Role one** (2019-present)\n\n- a\n\n**Role two** (2014-2019)\n\n- b\n\n**Not dated** (see below) extra\n',
+  );
+  assert.match(html, /<p class="role role--dated"><span class="role__title">Role one<\/span><span class="dates">2019–present<\/span><\/p>/);
+  assert.match(html, /<\/div><\/div>\s*<p class="role role--dated"><span class="role__title">Role two<\/span><span class="dates">2014–2019<\/span><\/p>/);
+  // Anything after the dates means it isn't a role line: left as a plain paragraph.
+  assert.match(html, /<p><strong>Not dated<\/strong> \(see below\) extra<\/p>/);
+});
+
 test('a break at role 0, or past the end, never drops content', async () => {
   const md = '# Name\n\n## Skills\n\n## Exp\n\n### First\n\n- a\n\n### Second\n\n- b\n';
   const before = await renderResume(md, { layouts, pageBreak: { layout: 'experience', entry: 1, role: 0 } });
