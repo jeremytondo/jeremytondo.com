@@ -28,7 +28,7 @@ Ran UX engineering for Brand Studio’s flagship sites, each with 20M+ monthly v
 - [about.google](https://about.google)
 - [blog.google](https://blog.google)
 
-### Experiments team
+### Experiments
 
 Led engineering for a cross-functional team that brought new ideas into Google products and marketing.
 
