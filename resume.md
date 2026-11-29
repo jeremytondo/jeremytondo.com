@@ -26,7 +26,7 @@ I help technical, creative, and business teams understand each other by connecti
 
 ## What I've accomplished
 
-### Google (2014-present)
+### Google
 
 **Senior UX Engineering Manager** (2019-present)
 
@@ -34,7 +34,7 @@ I help technical, creative, and business teams understand each other by connecti
 - Led a cross-team redesign of how Google serves Doodles across web, iOS, Android, Chrome, and Pixel, improving reliability and efficiency and adding a CMS for artists to preview and test assets before launch.
 - Led UX engineering for interactive Google Doodles, including the [2025 Halloween Pac-Man game](https://doodles.google/doodle/pac-man-halloween-2025-edition/), and playful Search experiences like [Northern Lights](https://www.google.com/search?q=northern+lights).
 - Led engineering for a cross-functional experiments team that brought new ideas into Google products and marketing. Most of the work stayed internal, but public launches include [Expressive Captions](https://www.android.com/accessibility/expressive-captions/), [Where on Earth is Carmen Sandiego?](https://experiments.withgoogle.com/where-on-earth), and [Emoji Scavenger Hunt](https://blog.tensorflow.org/2018/10/how-we-built-emoji-scavenger-hunt-using-tensorflow-js.html).
-- Pioneered agentic coding across my teams, bringing AI into their development workflows and shaving months off the development of Search easter eggs and interactive Doodles.
+- Pioneered agentic coding on my team, bringing AI into our development workflow and shaving months off building Search easter eggs and interactive Doodles.
 - Partnered with Google DeepMind and personally built an internal tool that uses an experimental AI model for video outpainting and logo removal, now used to help edit Google's annual Year in Search video.
 
 **Global Agency Technical Liaison Lead** (2014-2019)

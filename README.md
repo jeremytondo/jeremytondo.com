@@ -45,7 +45,7 @@ headings and entries can be reworded or reordered freely:
 | --- | --- |
 | `#` line | Hero headline |
 | Paragraph right after `#` | Lede under the headline; the template adds the blinking cursor at its end (or after the headline if there's no lede) |
-| List right after those, items `key: value` | Meta lines (today `me`, `at`, `uptime`) |
+| List right after those, items `key: value` | Meta lines (today `me`, `at`, `role`, `uptime`) |
 | 1st `##` | Work log; the page shows `$ git log --selected` and the entry count instead of the heading, which screen readers still get |
 | `### Title` under the 1st `##` | One entry |
 | Paragraph under an entry | One-liner |
