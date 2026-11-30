@@ -40,24 +40,34 @@ const YEARS = /\b(\d{4})-(\d{4}|present)\b/g;
 
 /**
  * En dashes in year ranges and curly quotes, in text only (never in URLs or
- * code), so the markdown can stay plain (`2014-present`, `I've`). A `'` that
- * opens a word (after a space or an opening bracket) is a left quote, unless
- * it abbreviates a year (`'90s`); every other `'` is an apostrophe.
+ * code), so the markdown can stay plain (`2014-present`, `I've`, `"Title"`).
+ * A `'` or `"` that opens a word (after whitespace, an opening bracket/quote,
+ * or a dash) curls left, unless `'` abbreviates a year (`'90s`); every other
+ * quote curls right.
  */
 export function typography(tree: Root | Element) {
   let previous = ' ';
   const walk = (node: Root | Element) => {
     for (const child of node.children) {
       if (child.type === 'text') {
-        child.value = child.value
-          .replace(YEARS, '$1–$2')
-          .replace(/'/g, (_, offset: number, value: string) => {
-            const before = offset > 0 ? value[offset - 1] : previous;
-            const opens = /[\s([{“"–—-]/.test(before) && !/^'\d\ds/.test(value.slice(offset));
-            return opens ? '‘' : '’';
-          });
-        if (child.value) previous = child.value.at(-1)!;
+        const dashed = child.value.replace(YEARS, '$1–$2');
+        let out = '';
+        for (let i = 0; i < dashed.length; i++) {
+          let ch = dashed[i];
+          if (ch === "'" || ch === '"') {
+            const opens = /[\s([{“‘–—-]/.test(previous);
+            if (ch === "'") {
+              ch = opens && !/^'\d\ds/.test(dashed.slice(i)) ? '‘' : '’';
+            } else {
+              ch = opens ? '“' : '”';
+            }
+          }
+          out += ch;
+          previous = ch;
+        }
+        child.value = out;
       } else if (child.type === 'element' && child.tagName !== 'code' && child.tagName !== 'pre') {
+        if (BLOCK.test(child.tagName)) previous = ' ';
         walk(child);
       }
     }
