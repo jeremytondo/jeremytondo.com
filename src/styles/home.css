@@ -63,12 +63,18 @@
 
 .hero__headline {
   max-width: 1060px;
-  font-size: clamp(2.5rem, 5.8vw, 5.25rem);
+  font-size: clamp(2rem, 5.8vw, 5.25rem);
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.035em;
   /* Even line lengths, so a short last word never sits alone. */
   text-wrap: balance;
+}
+@media (max-width: 720px) {
+  .hero__headline {
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
 }
 
 .hero__lede {
@@ -318,34 +324,33 @@
   margin-bottom: 20px;
 }
 
-/* Smaller than the hero, so the hero stays the one display-size moment. */
+/* Primary callout stays smaller than the hero; any follow-up paragraph steps
+   down into an editorial aside so the two lines don't compete for attention. */
 .contact-line {
-  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  font-size: clamp(1.875rem, 3.6vw, 2.75rem);
   font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 .contact-line > * + * {
-  margin-top: 0.4em;
-}
-/* On phones the answer gets its own line, so the breaks follow the sense:
-   "Working on / something ambitious? / Let’s talk." */
-@media (max-width: 720px) {
-  .contact-line p {
-    text-wrap: balance;
-  }
-  .home .contact-line a {
-    display: block;
-    width: fit-content;
-  }
+  max-width: 65ch;
+  margin-top: 16px;
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--body);
+  text-wrap: pretty;
 }
 
 /* The link reads as a link through an accent underline, not a recolored phrase. */
 .home .contact-line a {
+  color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 0.07em;
-  text-underline-offset: 0.14em;
+  text-underline-offset: 0.16em;
 }
 .home .contact-line a:hover {
   color: var(--accent);

@@ -26,7 +26,9 @@ test('real home.md fills every part of the page', async () => {
   }
 
   assert.ok(home.now && home.now.items.length > 0, 'no now building panel');
-  for (const item of home.now.items) assert.ok(item.href && item.stack, `${item.titleHtml} has no link or stack`);
+  for (const item of home.now.items) {
+    assert.ok(item.titleHtml && item.stack && item.bodyHtml.startsWith('<p>'), `${item.titleHtml} is missing title, stack, or body`);
+  }
 
   assert.match(home.contactHtml ?? '', /<a href="mailto:/);
   assert.deepEqual(home.extra, []);
