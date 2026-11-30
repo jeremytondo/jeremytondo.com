@@ -1,28 +1,28 @@
 # Jeremy Margaritondo
 
-**Creative Technologist & Leader**
+**Creative Technologist · Maker · Engineering Leader**
 
-jeremy@tondo.email | linkedin.com/in/jeremytondo
+jeremy@tondo.email | jeremytondo.com | linkedin.com/in/jeremytondo | github.com/jeremytondo
 
-I'm a creative technologist and leader who turns ambitious ideas into products and experiences that have been used by more than a billion people. Over 25 years, from front-end engineer to Senior UX Engineering Manager at Google, I've built teams and brought product, engineering, and creative partners together to create work people love.
+For more than 25 years, from front-end engineer to Senior UX Engineering Manager at Google, I've built teams, platforms, and interactive experiences used by over a billion people. I'm a maker at heart who loves teaming up with product, design, and engineering partners to come up with ideas and turn them into something real.
 
 ## What I do
 
-### Lead teams
-
-I bring talented people together, set a clear direction, remove roadblocks, and give them the freedom and support to work their magic.
-
-### Solve problems
-
-I take complicated, sometimes messy problems and work with others to find practical, thoughtful solutions.
-
 ### Get creative
 
-I help teams explore what's possible, push ideas beyond the obvious, and figure out how to turn even the wildest concepts into something real.
+I love joining designers and PMs early to dream up ideas, getting hands-on with prototypes, architecture, and planning, and guiding teams to get them built and launched.
 
-### Connect the dots
+### Lead teams
 
-I help technical, creative, and business teams understand each other by connecting what's possible, what matters, and what we're trying to achieve.
+I've led everything from small, focused teams to larger cross-functional groups spanning engineers at every level, TPMs, contractors, and vendor partners, setting a clear direction and rallying people around making something they're proud of.
+
+### Translate & guide
+
+Engineering, creative, and business teams speak different languages and don't always agree. I translate across them to work through conflicts, untangle messy problems, and find a path everyone can get behind.
+
+### Make AI impactful
+
+I believe AI is the future of how we create, and the key to great work is helping people learn to use it well. Alongside getting hands-on with prototypes and internal tools, I put practical systems in place for agentic coding and help creative, technical, and non-technical teams explore and experiment together.
 
 ## What I've accomplished
 
@@ -30,34 +30,35 @@ I help technical, creative, and business teams understand each other by connecti
 
 **Senior UX Engineering Manager** (2019-present)
 
-- Led Google's Brand Studio UX Engineering team, which built properties like about.google and blog.google, each serving more than 20 million monthly visitors.
-- Led a cross-team redesign of how Google serves Doodles across web, iOS, Android, Chrome, and Pixel, improving reliability and efficiency and adding a CMS for artists to preview and test assets before launch.
-- Led UX engineering for interactive Google Doodles, including the [2025 Halloween Pac-Man game](https://doodles.google/doodle/pac-man-halloween-2025-edition/) and [Most Searched Playground](https://searchplayground.google/), and playful Search experiences like [Northern Lights](https://www.google.com/search?q=northern+lights).
-- Led engineering for a cross-functional experiments team that brought new ideas into Google products and marketing. Most of the work stayed internal, but public launches include [Expressive Captions](https://www.android.com/accessibility/expressive-captions/), [Where on Earth is Carmen Sandiego?](https://experiments.withgoogle.com/where-on-earth), and [Emoji Scavenger Hunt](https://blog.tensorflow.org/2018/10/how-we-built-emoji-scavenger-hunt-using-tensorflow-js.html).
-- Co-led ARC (AI + Radical Creativity), an internal program of talks, workshops, and Q&As on how AI can push creative work further.
-- Pioneered agentic coding on my team, bringing AI into our development workflow and shaving months off building Search easter eggs and interactive Doodles.
-- Partnered with Google DeepMind and personally built an internal tool that uses an experimental AI model for video outpainting and logo removal, now used to help edit Google's annual Year in Search video.
+- Managed Google's Brand Studio UX Engineering team (FTEs plus a ~15-person extended-workforce team), shipping flagship sites like [about.google](https://about.google) and [blog.google](https://blog.google), each serving 20M+ monthly visitors.
+- Directed UX engineering for interactive Google Doodles, including the [2025 Halloween Pac-Man game](https://doodles.google/doodle/pac-man-halloween-2025-edition/) and [Most Searched Playground](https://searchplayground.google/), along with playful Search Easter eggs like [Northern Lights](https://www.google.com/search?q=northern+lights).
+- Replaced Google's 15-year-old Doodle lifecycle CMS from the ground up based on user research, cutting production bugs and speeding up launches across web, iOS, Android, Chrome, and Pixel; rebuilt the interactive Doodle runtime to share architecture and AI APIs with Search games.
+- Brought agentic coding into the team's everyday workflow across projects, speeding up how we prototype and build (cutting interactive Doodle build cycles roughly in half, from ~6 months to ~3 months).
+- Partnered with Google DeepMind and personally built an internal tool using an experimental AI model to reframe video between portrait and landscape and remove logos, now used to edit Google's annual "Year in Search" film.
+- Guided engineering for a cross-functional experiments team that partnered directly with product groups to showcase new capabilities and seed real features, including [Expressive Captions](https://www.android.com/accessibility/expressive-captions/) on Android, [Emoji Scavenger Hunt](https://blog.tensorflow.org/2018/10/how-we-built-emoji-scavenger-hunt-using-tensorflow-js.html) with TensorFlow.js, and [Where on Earth is Carmen Sandiego?](https://experiments.withgoogle.com/where-on-earth) on Google Earth.
+- Led the rapid-response engineering team that built and launched Google's public COVID-19 information site under intense timelines and high public visibility, coordinating across internal product teams and government partners.
+- Co-led ARC (AI + Radical Creativity), an internal series of talks, workshops, and Q&As exploring practical and unexpected ways to use AI in creative work.
 
 **Global Agency Technical Liaison Lead** (2014-2019)
 
-- Founded and grew a global team that let Google Marketing launch agency-built sites meeting Google's design, engineering, security, and privacy standards.
-- Vetted and trained agencies and built an approval process marketers could easily follow; the program has supported thousands of launches and become a model for Google Security.
-- Led the engineering team behind the component library for Google Marketing's design system, helping internal teams and agencies ship sites that met brand, accessibility, and security standards.
-- Managed Google Marketing's $2M+ technical infrastructure budget.
+- Founded a global technical liaison team enabling Google Marketing to ship agency-built sites that met Google's engineering, accessibility, security, and privacy bar.
+- Selected a vendor partner and stood up an embedded ~15-engineer extended-workforce team, recruiting, onboarding, and managing engineers across skill levels to give marketing teams and agencies direct internal-systems support.
+- Vetted and trained external agencies and designed a practical launch-review workflow that supported thousands of launches and became a model for Google Security.
+- Managed engineering for Google Marketing's design system component library and oversaw the org's $2M+ technical infrastructure budget.
 
 ### Digitas San Francisco (2012-2014)
 
 **VP, Director of Technology**
 
-- Led technology for Digitas's new San Francisco office and built its creative technology team.
-- Delivered fast-paced, inventive work for the office's clients, including architecting the technology behind Taco Bell's 2014 Breakfast Phone campaign.
+- Built the creative technology practice from the ground up for Digitas's new San Francisco office.
+- Architected inventive client builds on tight timelines, including a centralized provisioning and two-way bulk SMS platform powering Taco Bell's "Breakfast Phone" influencer campaign.
 
 ### Digitas Chicago (2006-2012)
 
 **Technical Program Manager**
 
-- Managed Digitas's technology relationship with MillerCoors across its portfolio of beer brands, overseeing hosting infrastructure, brand sites, and shared components and tools used across high-traffic campaigns.
-- Led engineering for Disney's Let the Memories Begin campaign. Translated Disney's requirements into a technical plan and coordinated the build and launch of a user-generated photo-sharing platform.
+- Owned technical delivery across MillerCoors's portfolio of beer brands, spanning hosting infrastructure, brand sites, and shared campaign components.
+- Coordinated the architecture, build, and launch of Disney's "Let the Memories Begin" user-generated photo platform, integrating guest uploads directly with Disney's in-park photography systems for high-traffic campaign launches.
 
 ## Where else I've been
 
@@ -67,10 +68,8 @@ I help technical, creative, and business teams understand each other by connecti
 
 ## Side projects
 
-To keep my skills sharp and pursue causes I care about, I work on side projects:
-
-- Partner and engineering lead at a startup helping young people start careers on nontraditional paths.
-- A steady stream of personal projects, some hand-coded and some built with AI, from a machine learning March Madness iOS app to a keyboard-driven macOS workflow tool and a three-node Proxmox home lab.
+- Partner and engineering lead at an early-stage startup helping young people launch careers on nontraditional paths.
+- A steady stream of personal projects, once coded by hand and now built mostly with AI, including a machine learning March Madness iOS app, a keyboard-driven macOS workflow tool, and a three-node Proxmox home lab.
 
 ## Education
 

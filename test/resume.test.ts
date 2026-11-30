@@ -96,8 +96,8 @@ test('contact parts that are not emails or URLs stay text', async () => {
 });
 
 test('quotes curl the right way, across inline markup', async () => {
-  const html = await render("# A\n\nI've said 'hi' in the '90s, **Bob**'s way.\n");
-  assert.match(html, /I’ve said ‘hi’ in the ’90s, <strong>Bob<\/strong>’s way\./);
+  const html = await render(`# A\n\nI've said 'hi' in the '90s, **Bob**'s "Year in Search" and '"nested"'.\n`);
+  assert.match(html, /I’ve said ‘hi’ in the ’90s, <strong>Bob<\/strong>’s “Year in Search” and ‘“nested”’\./);
 });
 
 test('the running head counts the configured pages', async () => {
