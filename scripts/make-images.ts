@@ -1,10 +1,12 @@
 /**
- * Draws the share card (public/og.png, 1200×630) and the home-screen icon
- * (public/apple-touch-icon.png, 180×180) with headless Chromium, in the site's
- * fonts and colors. Run `npm run images` after changing the name or role in
- * src/site.config.ts, or public/favicon.svg, and commit the PNGs.
+ * Draws the share card (public/og.png, 1200×630), the home-screen icon
+ * (public/apple-touch-icon.png, 180×180), and the raster favicons
+ * (public/favicon-96x96.png and multi-size public/favicon.ico) with headless
+ * Chromium, in the site's fonts and colors. Run `npm run images` after
+ * changing the name or role in src/site.config.ts, or public/favicon.svg, and
+ * commit the generated files.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { site } from '../src/site.config.ts';
 
@@ -39,9 +41,37 @@ const card = `<!doctype html>
 </div>
 <div class="mono">${escape(host)}</div>`;
 
-const icon = readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8')
+const faviconSvg = readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8');
+const touchIconSvg = faviconSvg
   // Full bleed: iOS rounds the corners itself.
   .replace(/<rect x="\.5"[^>]*\/>/, '<rect width="32" height="32" fill="#0e0f11"/>');
+
+/** Pack one or more square PNG buffers into a standard multi-resolution .ico file. */
+function encodeIco(frames: { size: number; png: Buffer }[]): Buffer {
+  const headerSize = 6;
+  const entrySize = 16;
+  const header = Buffer.alloc(headerSize + entrySize * frames.length);
+  header.writeUInt16LE(0, 0); // reserved
+  header.writeUInt16LE(1, 2); // type: 1 = ICO
+  header.writeUInt16LE(frames.length, 4);
+
+  let offset = header.length;
+  for (let i = 0; i < frames.length; i++) {
+    const { size, png } = frames[i];
+    const base = headerSize + i * entrySize;
+    header.writeUInt8(size === 256 ? 0 : size, base);
+    header.writeUInt8(size === 256 ? 0 : size, base + 1);
+    header.writeUInt8(0, base + 2); // color palette count
+    header.writeUInt8(0, base + 3); // reserved
+    header.writeUInt16LE(1, base + 4); // color planes
+    header.writeUInt16LE(32, base + 6); // bits per pixel
+    header.writeUInt32LE(png.length, base + 8);
+    header.writeUInt32LE(offset, base + 12);
+    offset += png.length;
+  }
+
+  return Buffer.concat([header, ...frames.map((f) => f.png)]);
+}
 
 const browser = await chromium.launch();
 try {
@@ -50,10 +80,24 @@ try {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: 'public/og.png' });
 
-  await page.setViewportSize({ width: 180, height: 180 });
-  await page.setContent(`<style>html,body{margin:0}svg{display:block;width:180px;height:180px}</style>${icon}`);
-  await page.screenshot({ path: 'public/apple-touch-icon.png' });
-  console.log('Wrote public/og.png and public/apple-touch-icon.png');
+  const renderSvg = async (svg: string, size: number, transparent: boolean) => {
+    await page.setViewportSize({ width: size, height: size });
+    await page.setContent(
+      `<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`,
+    );
+    return page.screenshot({ omitBackground: transparent });
+  };
+
+  writeFileSync('public/apple-touch-icon.png', await renderSvg(touchIconSvg, 180, false));
+  writeFileSync('public/favicon-96x96.png', await renderSvg(faviconSvg, 96, true));
+
+  const icoFrames = [];
+  for (const size of [16, 32, 48]) {
+    icoFrames.push({ size, png: await renderSvg(faviconSvg, size, true) });
+  }
+  writeFileSync('public/favicon.ico', encodeIco(icoFrames));
+
+  console.log('Wrote public/og.png, public/apple-touch-icon.png, public/favicon-96x96.png, and public/favicon.ico');
 } finally {
   await browser.close();
 }
