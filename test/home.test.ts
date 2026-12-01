@@ -30,7 +30,8 @@ test('real home.md fills every part of the page', async () => {
     assert.ok(item.titleHtml && item.stack && item.bodyHtml.startsWith('<p>'), `${item.titleHtml} is missing title, stack, or body`);
   }
 
-  assert.match(home.contactHtml ?? '', /<a href="mailto:/);
+  assert.ok(home.contact?.titleHtml, 'no contact heading');
+  assert.match(home.contact?.html ?? '', /<a href="mailto:/);
   assert.deepEqual(home.extra, []);
   assert.ok(!JSON.stringify(home).includes("'"), 'straight apostrophe left in the text');
 });
@@ -41,7 +42,7 @@ test('sections map by position, not heading text, and entries follow markdown or
   );
   assert.deepEqual(home.work!.entries.map((e) => e.titleHtml), ['Second', 'First']);
   assert.deepEqual(home.now, { introHtml: '', items: [] });
-  assert.equal(home.contactHtml, '<p>Bye.</p>');
+  assert.deepEqual(home.contact, { titleHtml: 'Renamed', html: '<p>Bye.</p>' });
   assert.deepEqual(home.extra, [{ headingHtml: 'Extra one', html: '<p>More.</p>' }]);
 });
 
@@ -152,7 +153,7 @@ test('paragraphs right after the headline are the lede, then the meta list', asy
 });
 
 test('empty, heading-less or partial markdown does not throw', async () => {
-  assert.deepEqual(await render(''), { hero: null, work: null, now: null, contactHtml: null, extra: [] });
+  assert.deepEqual(await render(''), { hero: null, work: null, now: null, contact: null, extra: [] });
 
   const loose = await render('Just a paragraph.');
   assert.deepEqual(loose.extra, [{ headingHtml: null, html: '<p>Just a paragraph.</p>' }]);

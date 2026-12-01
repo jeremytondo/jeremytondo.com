@@ -3,13 +3,17 @@
   "type": "module",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
-    "postinstall": "playwright install chromium",
     "dev": "astro dev",
-    "build": "astro build && node scripts/build-pdf.mjs",
+    "build": "astro build && node scripts/build-pdf.ts",
     "preview": "wrangler dev",
-    "images": "node scripts/make-images.mjs",
-    "test": "node --test test/*.test.ts && astro check"
+    "setup:pdf": "playwright install chromium",
+    "images": "node scripts/make-images.ts",
+    "test": "node --test test/*.test.ts && astro check",
+    "test:e2e": "node --test test/e2e/*.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
@@ -23,6 +27,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@types/hast": "^3.0.5",
     "@types/node": "^26.6.11",
     "pdf-lib": "^1.17.1",

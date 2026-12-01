@@ -74,6 +74,12 @@ export interface Now {
   items: NowItem[];
 }
 
+export interface Contact {
+  /** The `##` heading's text, kept for screen readers behind the terminal prompt. */
+  titleHtml: string;
+  html: string;
+}
+
 export interface ExtraSection {
   /** Inner HTML of the section's heading; null for content before the first heading. */
   headingHtml: string | null;
@@ -84,8 +90,7 @@ export interface HomeContent {
   hero: Hero | null;
   work: Work | null;
   now: Now | null;
-  /** Everything under the contact heading. */
-  contactHtml: string | null;
+  contact: Contact | null;
   /** Sections with no home layout (past the end of `sectionLayouts`, or repeats). */
   extra: ExtraSection[];
 }
@@ -237,7 +242,7 @@ export async function renderHome(markdown: string, options: HomeOptions): Promis
   const tree = (await processor.run(processor.parse(markdown))) as Root;
   typography(tree);
 
-  const home: HomeContent = { hero: null, work: null, now: null, contactHtml: null, extra: [] };
+  const home: HomeContent = { hero: null, work: null, now: null, contact: null, extra: [] };
   const preamble: ElementContent[] = [];
 
   const visit = (section: Element) => {
@@ -250,8 +255,9 @@ export async function renderHome(markdown: string, options: HomeOptions): Promis
     if (layout === 'hero' && !home.hero) home.hero = hero(section);
     else if (layout === 'work' && !home.work) home.work = work(section);
     else if (layout === 'now' && !home.now) home.now = now(section);
-    else if (layout === 'contact' && home.contactHtml === null) home.contactHtml = own;
-    else home.extra.push({ headingHtml: toHtml(heading.children), html: own });
+    else if (layout === 'contact' && !home.contact) {
+      home.contact = { titleHtml: toHtml(trimmed(heading.children)), html: own };
+    } else home.extra.push({ headingHtml: toHtml(heading.children), html: own });
 
     if (levelOf(section) === 1) sections.forEach(visit);
   };

@@ -78,9 +78,12 @@ test('a break at role 0, or past the end, never drops content', async () => {
   const md = '# Name\n\n## Skills\n\n## Exp\n\n### First\n\n- a\n\n### Second\n\n- b\n';
   const before = await renderResume(md, { layouts, pageBreak: { layout: 'experience', entry: 1, role: 0 } });
   assert.match(before, /<li>a<\/li>\s*<\/ul>\s*<\/section>\s*<div aria-hidden="true" class="page-head"><div class="running-head">.*?<\/div><\/div><section[^>]*><h3>Second/s);
-  const missing = await renderResume(md, { layouts, pageBreak: { layout: 'experience', entry: 5, role: 1 } });
-  assert.ok(!missing.includes('page-head'));
-  assert.match(missing, /<h3>Second<\/h3>/);
+  const missingEntry = await renderResume(md, { layouts, pageBreak: { layout: 'experience', entry: 5, role: 1 } });
+  assert.ok(!missingEntry.includes('page-head'));
+  assert.match(missingEntry, /<h3>Second<\/h3>/);
+  const missingRole = await renderResume(md, { layouts, pageBreak: { layout: 'experience', entry: 0, role: 1 } });
+  assert.ok(!missingRole.includes('page-head'));
+  assert.match(missingRole, /<h3>First<\/h3>/);
 });
 
 test('sections nest by heading level and map by position, not text', async () => {

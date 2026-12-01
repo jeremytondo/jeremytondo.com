@@ -18,16 +18,16 @@ const home = await renderHome(markdown, { layouts: site.home.sectionLayouts });
 <Base title={site.home.title} description={site.home.description} path="/">
   <div class="home">
     <SiteHeader />
-    <main>
+    <main id="main">
       {home.hero && <Hero hero={home.hero} />}
       {home.work && <WorkLog work={home.work} />}
       {home.now && <NowPanel now={home.now} />}
       {home.extra.map((section) => <ExtraSection section={section} />)}
       {
-        home.contactHtml && (
-          <section class="contact-cta" aria-label="Contact">
-            <Prompt command="contact --jeremy" />
-            <div class="contact-line" set:html={home.contactHtml} />
+        home.contact?.html && (
+          <section class="contact-cta" aria-labelledby="contact-title">
+            <Prompt as="h2" id="contact-title" command="contact --jeremy" label={home.contact.titleHtml} />
+            <div class="contact-line" set:html={home.contact.html} />
           </section>
         )
       }
