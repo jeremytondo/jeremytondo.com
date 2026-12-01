@@ -4,10 +4,12 @@ Source for **[jeremytondo.com](https://jeremytondo.com)** — a zero-JavaScript 
 
 ## Highlights
 
-- **Single-source plain Markdown:** [`home.md`](home.md) and [`resume.md`](resume.md) stay free of front matter and custom syntax; a small `unified`/rehype pipeline turns them into semantic HTML with graceful fallbacks.
-- **Web + ATS-friendly PDF from one source:** Every build prints `/resume/` via headless Chromium into a tagged, selectable two-page PDF and fails CI if the page count drifts.
-- **Security & accessibility by default:** Strict CSP (`script-src 'none'`, no inline styles), self-hosted variable fonts, WCAG AA+ contrast across dark screen and light print palettes, and automated post-build Playwright + `axe-core` verification in CI.
-- **Search & AI ready:** Schema.org JSON-LD, git-backed sitemap `<lastmod>`, `/llms.txt`, and `/resume.md` with a canonical `Link` header.
+Anyone can create crazy cool personal sites with AI these days. I wanted to do the opposite. I tried
+to create something incredibly simple. Just plain old HTML and CSS. Nothing fancy. In fact, there's no
+JavaScript at all.
+
+I used Astro, mainly as a quick way to set up a build pipeline so I could keep my content in markdown
+files and render it out in whatever formats I wanted. Other than that, it's dirt simple.
 
 ```
 dist/
