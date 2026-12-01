@@ -1,4 +1,6 @@
 ---
+import ContactPopover from './ContactPopover.astro';
+
 interface Props {
   /**
    * The folder this page sits in, shown after the site name like a shell path
@@ -8,12 +10,6 @@ interface Props {
 }
 
 const { folder } = Astro.props;
-// The path already says which page you're on, so the nav skips a link to it.
-// Every page ends in a footer with id="contact".
-const links = [
-  folder !== 'resume' && { label: 'resume', href: '/resume/' },
-  { label: 'contact', href: '#contact' },
-].filter((link) => !!link);
 ---
 
 <header class="site-header">
@@ -31,12 +27,16 @@ const links = [
   <nav class="site-header__nav" aria-label="Primary">
     <ul>
       {
-        links.map((link) => (
+        folder !== 'resume' && (
           <li>
-            <a href={link.href}>{link.label}</a>
+            <a href="/resume/">resume</a>
           </li>
-        ))
+        )
       }
+      <li>
+        <button type="button" class="site-header__trigger" popovertarget="contact-card">contact</button>
+      </li>
     </ul>
   </nav>
+  <ContactPopover />
 </header>

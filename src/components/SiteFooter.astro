@@ -1,30 +1,34 @@
 ---
-import { site } from '../site.config';
+import { contactChannels, site } from '../site.config';
 import Arrow from './Arrow.astro';
 
-/**
- * The same on every page, so `contact` in the header always lands on the same
- * thing: the address written out (it can be copied without a mail app), then
- * LinkedIn and GitHub.
- */
-const links = [
-  { label: site.email, href: `mailto:${site.email}` },
-  { label: 'linkedin', href: site.linkedin, external: true },
-  { label: 'github', href: site.github, external: true },
-];
+interface Props {
+  /**
+   * Show contact links in the footer. Pages that already end in a contact
+   * section (the home page) set this false so the same links aren't repeated
+   * twice in a row.
+   */
+  showContact?: boolean;
+}
+
+const { showContact = true } = Astro.props;
 ---
 
-<footer class="site-footer" id="contact">
-  <ul class="site-footer__links">
-    {
-      links.map((link) => (
-        <li>
-          <a href={link.href} rel={link.external ? 'me' : undefined}>
-            {link.label}
-            {link.external && <Arrow />}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+<footer class="site-footer">
+  {
+    showContact ? (
+      <ul class="site-footer__links">
+        {contactChannels.map((channel) => (
+          <li>
+            <a href={channel.href} rel={channel.external ? 'me' : undefined}>
+              {channel.label}
+              {channel.external && <Arrow />}
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="site-footer__colophon">{site.name.toLowerCase()}</p>
+    )
+  }
 </footer>

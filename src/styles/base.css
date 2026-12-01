@@ -62,6 +62,22 @@ a:focus-visible {
   height: 0.85em;
 }
 
+/* Terminal prompt line (Prompt.astro), shared by the home page and contact popover. */
+:where(.prompt) {
+  margin: 0;
+}
+
+.prompt {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.prompt__sigil {
+  color: var(--accent);
+}
+
 /* Read by screen readers, not shown. */
 .visually-hidden {
   position: absolute;
@@ -138,18 +154,214 @@ a:focus-visible {
   gap: 24px;
 }
 
-/* Header and footer links are small mono text, so each gets a ~40px-tall tap
-   area: padding that the negative margin takes back out of the layout. The
+/* Header and footer links/buttons are small mono text, so each gets a ~40px-tall
+   tap area: padding that the negative margin takes back out of the layout. The
    24px gaps keep neighboring tap areas from overlapping when rows wrap. */
-:is(.site-header, .site-footer) a {
+:is(.site-header__path, .site-header__nav, .site-footer) a,
+.site-header__trigger {
   display: inline-block;
   padding-block: 12px;
   margin-block: -12px;
 }
 
+.site-header__trigger {
+  appearance: none;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+.site-header__trigger:hover,
+.site-header:has(.contact-card:popover-open) .site-header__trigger {
+  color: var(--accent);
+}
+.site-header__trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---- Contact popover (zero-JS native Popover API) ---- */
+
+.contact-card {
+  position: absolute;
+  inset: auto;
+  top: 68px;
+  right: max(var(--gutter), calc((100% - 1200px) / 2 + var(--gutter)));
+  width: min(340px, calc(100% - var(--gutter) * 2));
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+/* Keep the card out of the tab order on browsers without Popover API support. */
+@supports not selector(:popover-open) {
+  .contact-card {
+    display: none;
+  }
+}
+
+.contact-card:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Top-layer exit transitions need both `display` and `overlay` discrete
+   transitions; browsers without `overlay` close cleanly at once instead of
+   dropping a fading popover out of the top layer mid-frame. */
+@supports (overlay: auto) {
+  .contact-card {
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+}
+
+@starting-style {
+  .contact-card:popover-open {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@supports (top: anchor(bottom)) {
+  .site-header__trigger {
+    anchor-name: --contact-trigger;
+  }
+  .contact-card {
+    position-anchor: --contact-trigger;
+    top: calc(anchor(bottom) + 4px);
+    right: anchor(right);
+  }
+}
+
+@media (max-width: 560px) {
+  .contact-card {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  .contact-card {
+    display: none;
+  }
+}
+
+.contact-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-card__head .prompt {
+  font-size: 0.8125rem;
+}
+
+.contact-card__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px -8px -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.contact-card__close:hover {
+  background: rgb(255 255 255 / 0.06);
+  color: var(--text);
+}
+.contact-card__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.contact-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-card__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: 8px;
+  color: var(--text);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.contact-card__link:hover {
+  background: rgb(138 180 255 / 0.08);
+  color: var(--accent);
+}
+.contact-card__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.contact-card__key {
+  flex: none;
+  min-width: 8ch;
+  color: var(--muted);
+}
+
+.contact-card__value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-card__link .arrow {
+  margin-left: auto;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+.contact-card__link:hover .arrow {
+  color: var(--accent);
+}
+
 /* ---- Site footer ---- */
 
-/* The same on every page, so the header's contact link always lands here. */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -160,6 +372,11 @@ a:focus-visible {
   border-top: 1px solid var(--line);
   font-family: var(--mono);
   font-size: 0.8125rem;
+}
+
+.site-footer__colophon {
+  margin: 0;
+  color: var(--muted);
 }
 
 .site-footer__links {

@@ -77,3 +77,40 @@ export const site = {
     } as Record<number, string[]>,
   },
 } as const;
+
+export interface ContactChannel {
+  key: string;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+}
+
+const urlHandle = (url: string) => new URL(url).pathname.replace(/^\/|\/$/g, '');
+
+/**
+ * Shared contact channels used across the header popover, home contact
+ * section, and footer. Derived from `site` so URLs stay in one place.
+ */
+export const contactChannels: readonly ContactChannel[] = [
+  {
+    key: 'email',
+    label: site.email,
+    value: site.email,
+    href: `mailto:${site.email}`,
+  },
+  {
+    key: 'linkedin',
+    label: 'linkedin',
+    value: urlHandle(site.linkedin),
+    href: site.linkedin,
+    external: true,
+  },
+  {
+    key: 'github',
+    label: 'github',
+    value: urlHandle(site.github),
+    href: site.github,
+    external: true,
+  },
+];

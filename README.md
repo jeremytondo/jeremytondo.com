@@ -60,7 +60,7 @@ headings and entries can be reworded or reordered freely:
 | Paragraph under an entry | One-liner |
 | List under an entry | Example pills: a linked item is a link pill, a plain item (`internal only`) a muted pill; no list, no pills |
 | 2nd `##` with one `### [Title](url) (stack)` | Now building panel: the title and a link line point to the repo, the `·`-separated stack in the parentheses shows as pills, paragraph is the body |
-| 3rd `##` | Contact line above the footer; a link in it gets an accent underline |
+| 3rd `##` | Contact section above the footer, paired with the shared email, LinkedIn and GitHub channels; inline links get an accent underline |
 | Any further `##` | Plain heading and text |
 
 Lines that don't match a pattern render as plain text; the build never fails on content. The
