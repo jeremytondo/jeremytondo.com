@@ -1,0 +1,52 @@
+---
+import { contactChannels } from '../site.config';
+import Arrow from './Arrow.astro';
+import Prompt from './Prompt.astro';
+
+/**
+ * Zero-JS native Popover opened by the header's `contact` button on every
+ * page. Uses HTML `popover` / `popovertarget` for top-layer display, Escape
+ * handling, light-dismiss, and focus return without breaking `script-src 'none'`.
+ */
+---
+
+<div id="contact-card" class="contact-card" popover>
+  <div class="contact-card__head">
+    <Prompt command="contact --jeremy" label="Contact" />
+    <button
+      type="button"
+      class="contact-card__close"
+      popovertarget="contact-card"
+      popovertargetaction="hide"
+      aria-label="Close contact card"
+    >
+      <svg
+        aria-hidden="true"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <ul class="contact-card__list">
+    {
+      contactChannels.map((channel) => (
+        <li>
+          <a class="contact-card__link" href={channel.href} rel={channel.external ? 'me' : undefined}>
+            <span class="contact-card__key">{channel.key}</span>
+            <span class="contact-card__value">{channel.value}</span>
+            {channel.external && <Arrow />}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>

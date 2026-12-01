@@ -1,5 +1,6 @@
 ---
 import markdown from '../../home.md?raw';
+import Arrow from '../components/Arrow.astro';
 import ExtraSection from '../components/ExtraSection.astro';
 import Hero from '../components/Hero.astro';
 import NowPanel from '../components/NowPanel.astro';
@@ -9,10 +10,11 @@ import SiteHeader from '../components/SiteHeader.astro';
 import WorkLog from '../components/WorkLog.astro';
 import Base from '../layouts/Base.astro';
 import { renderHome } from '../lib/home';
-import { site } from '../site.config';
+import { contactChannels, site } from '../site.config';
 import '../styles/home.css';
 
 const home = await renderHome(markdown, { layouts: site.home.sectionLayouts });
+const hasContact = Boolean(home.contact?.html);
 ---
 
 <Base title={site.home.title} description={site.home.description} path="/">
@@ -25,13 +27,23 @@ const home = await renderHome(markdown, { layouts: site.home.sectionLayouts });
       {home.extra.map((section) => <ExtraSection section={section} />)}
       {
         home.contact?.html && (
-          <section class="contact-cta" aria-labelledby="contact-title">
+          <section class="contact-cta" id="contact" aria-labelledby="contact-title">
             <Prompt as="h2" id="contact-title" command="contact --jeremy" label={home.contact.titleHtml} />
             <div class="contact-line" set:html={home.contact.html} />
+            <ul class="contact-channels" aria-label="Contact channels">
+              {contactChannels.map((channel) => (
+                <li>
+                  <a class="pill contact-pill" href={channel.href} rel={channel.external ? 'me' : undefined}>
+                    {channel.label}
+                    {channel.external && <Arrow />}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
         )
       }
     </main>
-    <SiteFooter />
+    <SiteFooter showContact={!hasContact} />
   </div>
 </Base>

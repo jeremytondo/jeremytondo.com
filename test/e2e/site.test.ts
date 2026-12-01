@@ -60,6 +60,82 @@ describe('built site smoke & accessibility', () => {
           [],
           `accessibility violations on ${path}`,
         );
+
+        // Header contact button opens the native zero-JS popover without scrolling.
+        const trigger = page.locator('header.site-header nav button[popovertarget="contact-card"]');
+        const popover = page.locator('#contact-card[popover]');
+        const waitForAnimations = () =>
+          popover.evaluate((el) => Promise.allSettled(el.getAnimations().map((a) => a.finished)));
+        assert.equal(await trigger.count(), 1, `missing contact popover trigger on ${path}`);
+        assert.equal(await popover.isVisible(), false, `contact popover should start closed on ${path}`);
+
+        const scrollBefore = await page.evaluate(() => window.scrollY);
+        await trigger.click();
+        await waitForAnimations();
+        assert.equal(await popover.isVisible(), true, `contact popover did not open on ${path}`);
+        assert.equal(await page.evaluate(() => window.scrollY), scrollBefore, `opening contact popover scrolled ${path}`);
+        assert.equal(await popover.locator(`a[href="mailto:${site.email}"]`).count(), 1);
+        assert.equal(await popover.locator(`a[href="${site.linkedin}"]`).count(), 1);
+        assert.equal(await popover.locator(`a[href="${site.github}"]`).count(), 1);
+
+        const openResults = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze();
+        assert.deepEqual(
+          openResults.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`),
+          [],
+          `accessibility violations on ${path} with contact popover open`,
+        );
+
+        const openBox = await popover.boundingBox();
+        assert.ok(openBox, `contact popover had no bounding box on ${path}`);
+
+        await page.keyboard.press('Escape');
+        const closing = await popover.evaluate((el) => {
+          const rect = el.getBoundingClientRect();
+          return { open: el.matches(':popover-open'), width: rect.width, height: rect.height };
+        });
+        assert.equal(closing.open, false, `Escape did not close contact popover on ${path}`);
+        assert.ok(
+          Math.abs(closing.width - openBox.width) < 1,
+          `contact popover width shifted while closing on ${path}: ${closing.width} vs ${openBox.width}`,
+        );
+        assert.ok(
+          Math.abs(closing.height - openBox.height) < 1,
+          `contact popover height shifted while closing on ${path}: ${closing.height} vs ${openBox.height}`,
+        );
+        await waitForAnimations();
+        assert.equal(await popover.isVisible(), false, `contact popover stayed visible after Escape on ${path}`);
+
+        // Close button inside the popover also dismisses it.
+        await trigger.click();
+        await waitForAnimations();
+        assert.equal(await popover.isVisible(), true);
+        await popover.locator('button[popovertargetaction="hide"]').click();
+        assert.equal(
+          await popover.evaluate((el) => el.matches(':popover-open')),
+          false,
+          `close button did not dismiss contact popover on ${path}`,
+        );
+        await waitForAnimations();
+        assert.equal(await popover.isVisible(), false, `contact popover stayed visible after close button on ${path}`);
+
+        // Footer is no longer a #contact jump target.
+        assert.equal(await page.locator('footer#contact').count(), 0, `footer should not carry #contact on ${path}`);
+
+        if (path === '/') {
+          const section = page.locator('section.contact-cta#contact');
+          assert.equal(await section.count(), 1, 'home contact section should carry #contact');
+          assert.equal(await section.locator(`a[href="mailto:${site.email}"]`).count() >= 1, true);
+          assert.equal(await section.locator(`a[href="${site.linkedin}"]`).count(), 1);
+          assert.equal(await section.locator(`a[href="${site.github}"]`).count(), 1);
+          assert.equal(await page.locator('footer.site-footer a[href="/resume/"]').count(), 0, 'home footer should not link resume');
+        }
+
+        if (path === '/resume/') {
+          assert.equal(await page.locator('header.site-header nav a[href="/"]').count(), 0, 'resume nav should not repeat home');
+          assert.equal(await page.locator('footer.site-footer a[href="/"]').count(), 0, 'resume footer should not link home');
+        }
       } finally {
         await context.close();
       }
