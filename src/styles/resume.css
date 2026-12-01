@@ -222,6 +222,16 @@
   letter-spacing: -0.015em;
 }
 
+.entry-head__sep {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.entry-head__role {
+  font-weight: 400;
+  color: var(--body);
+}
+
 .role {
   font-weight: 500;
   color: var(--text);
@@ -455,12 +465,15 @@
     text-decoration: none;
   }
 
-  /* Page 2 opens with a running head, then the entry it continues. */
+  /* Page 2 opens with a running head, then the entry (or continued head). */
   .page-head {
     display: flex;
     flex-direction: column;
     gap: 18px;
     break-before: page;
+  }
+  .page-head:not(:has(.entry-head--continued)) {
+    margin-bottom: 4px;
   }
   .section--experience ul + .page-head + .role {
     margin-top: 0;

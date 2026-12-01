@@ -19,15 +19,16 @@ test('real resume.md renders every layout hook', async () => {
     'section--skills',
     'section--experience',
     'entry-head',
-    'class="role"',
+    'entry-head__org',
+    'entry-head__role',
     'section--timeline',
     'timeline__org',
     'section--projects',
     'page-head',
-    'entry-head--continued',
   ]) {
     assert.ok(html.includes(hook), `missing ${hook}`);
   }
+  assert.ok(!html.includes('entry-head--continued'), 'flat entries should not need a continued head');
   assert.match(html, /<span class="dates">\d{4}–(?:\d{4}|present)<\/span>/);
   assert.match(html, /<span class="timeline__role">[^<]+<\/span>/);
   assert.match(html, /<p class="masthead__contact">[\s\S]*?<a href="mailto:[^"]+">/);
@@ -36,9 +37,25 @@ test('real resume.md renders every layout hook', async () => {
   assert.match(html, /<a href="\/r\.pdf" target="_blank" rel="noopener" class="download">[\s\S]*?Download PDF<span class="visually-hidden"> \(opens in a new tab\)<\/span><\/a>/);
 });
 
-test('page 2 starts before the chosen role, with a continued head', async () => {
+test('dated headings split Org - Role into styled parts', async () => {
   const html = await render(
+    '# Name\n\n## Skills\n\n## Exp\n\n### Google - Senior UX Engineering Manager (2019-present)\n\n- a\n\n### Front-End Studio (2012-2014)\n\n- b\n',
+  );
+  assert.match(
+    html,
+    /<header class="entry-head"><h3><span class="entry-head__org">Google<\/span> <span aria-hidden="true" class="entry-head__sep">–<\/span> <span class="entry-head__role">Senior UX Engineering Manager<\/span><\/h3><span class="dates">2019–present<\/span><\/header>/,
+  );
+  // Hyphenated words without surrounding spaces are not split.
+  assert.match(
+    html,
+    /<header class="entry-head"><h3>Front-End Studio<\/h3><span class="dates">2012–2014<\/span><\/header>/,
+  );
+});
+
+test('page 2 starts before the chosen role, with a continued head', async () => {
+  const html = await renderResume(
     '# Name\n\nA | me@example.com\n\n## Skills\n\n## Exp\n\n### Org (2014-present)\n\n**Role one**\n\n- a\n\n**Role two**\n\n- b\n',
+    { layouts, pageBreak: { layout: 'experience', entry: 0, role: 1 }, pages },
   );
   assert.match(
     html,
@@ -47,8 +64,9 @@ test('page 2 starts before the chosen role, with a continued head', async () => 
 });
 
 test('a role can carry its own dates, and still starts page 2', async () => {
-  const html = await render(
+  const html = await renderResume(
     '# Name\n\nA | me@example.com\n\n## Skills\n\n## Exp\n\n### Org (2014-present)\n\n**Role one** (2019-present)\n\n- a\n\n**Role two** (2014-2019)\n\n- b\n\n**Not dated** (see below) extra\n',
+    { layouts, pageBreak: { layout: 'experience', entry: 0, role: 1 }, pages },
   );
   assert.match(html, /<p class="role role--dated"><span class="role__title">Role one<\/span><span class="dates">2019–present<\/span><\/p>/);
   assert.match(html, /<\/div><\/div>\s*<p class="role role--dated"><span class="role__title">Role two<\/span><span class="dates">2014–2019<\/span><\/p>/);
@@ -101,7 +119,7 @@ test('quotes curl the right way, across inline markup', async () => {
 });
 
 test('the running head counts the configured pages', async () => {
-  const md = '# Name\n\nA | me@example.com\n\n## Skills\n\n## Exp\n\n### Org\n\n**One**\n\n- a\n\n**Two**\n\n- b\n';
+  const md = '# Name\n\nA | me@example.com\n\n## Skills\n\n## Exp\n\n### Org - One (2019-present)\n\n- a\n\n### Org - Two (2014-2019)\n\n- b\n';
   const html = await renderResume(md, { layouts, pageBreak, pages: 3 });
   assert.match(html, /me@example\.com   ·   2 \/ 3/);
 });
