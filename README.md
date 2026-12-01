@@ -88,9 +88,10 @@ the templates (`src/components/`); positions and the page title and description 
 - `src/pages/sitemap.xml.ts` writes `/sitemap.xml` (the two pages and the PDF; add new pages
   there), and `public/robots.txt` points to it.
 - `scripts/make-images.ts` (`npm run images`) draws the link-preview card
-  (`public/og.png`) and the home-screen icon (`public/apple-touch-icon.png`) in the site's
-  fonts and colors. Run it after changing the name or role in `src/site.config.ts` or the
-  favicon, and commit the PNGs.
+  (`public/og.png`), the home-screen icon (`public/apple-touch-icon.png`), and the raster
+  favicons (`public/favicon-96x96.png`, `public/favicon.ico`) in the site's fonts and colors.
+  Run it after changing the name or role in `src/site.config.ts` or the favicon, and commit
+  the generated files.
 
 ## Commands
 
@@ -156,5 +157,5 @@ in `wrangler.jsonc`, so deploys leave it alone and the API token needs no zone p
 ## License
 
 Code is released under the [MIT License](LICENSE). Personal content and brand assets
-(`home.md`, `resume.md`, `public/og.png`, `public/favicon.svg`, `public/apple-touch-icon.png`)
-remain all rights reserved.
+(`home.md`, `resume.md`, `public/og.png`, `public/favicon.*`, `public/favicon-96x96.png`,
+`public/apple-touch-icon.png`) remain all rights reserved.

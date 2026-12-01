@@ -161,5 +161,17 @@ describe('built site smoke & accessibility', () => {
     assert.equal(pdfRes.status, 200);
     const pdfBytes = new Uint8Array(await pdfRes.arrayBuffer());
     assert.equal(Buffer.from(pdfBytes.subarray(0, 5)).toString('ascii'), '%PDF-');
+
+    const icoRes = await fetch(`${server.url}/favicon.ico`);
+    assert.equal(icoRes.status, 200);
+    const icoBytes = new Uint8Array(await icoRes.arrayBuffer());
+    assert.deepEqual([...icoBytes.subarray(0, 4)], [0, 0, 1, 0]);
+
+    for (const pngPath of ['/favicon-96x96.png', '/apple-touch-icon.png']) {
+      const res = await fetch(`${server.url}${pngPath}`);
+      assert.equal(res.status, 200, `missing ${pngPath}`);
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      assert.deepEqual([...bytes.subarray(0, 4)], [0x89, 0x50, 0x4e, 0x47], `invalid PNG ${pngPath}`);
+    }
   });
 });

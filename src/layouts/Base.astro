@@ -33,8 +33,10 @@ const jsonLd = canonical ? toJsonLd(structuredData({ url: canonical, title, desc
     <meta name="author" content={site.name} />
     {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0e0f11" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={site.name} />
