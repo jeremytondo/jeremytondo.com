@@ -13,7 +13,7 @@ const last = hero.lede.length - 1;
 ---
 
 <section class="hero">
-  <Prompt command="whoami" />
+  <Prompt command="whoami" decorative />
   <h1 class="hero__headline">
     <Fragment set:html={hero.headlineHtml} />{last < 0 && <span class="caret" aria-hidden="true"></span>}
   </h1>

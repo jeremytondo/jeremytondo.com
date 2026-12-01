@@ -1,13 +1,22 @@
 # jeremytondo.com
 
-Astro static site. The home page is generated from [`home.md`](home.md), and the resume at
-`/resume/` and its PDF from [`resume.md`](resume.md), on every build.
+Source for **[jeremytondo.com](https://jeremytondo.com)** — a zero-JavaScript Astro static site deployed to Cloudflare Workers Static Assets.
+
+## Highlights
+
+- **Single-source plain Markdown:** [`home.md`](home.md) and [`resume.md`](resume.md) stay free of front matter and custom syntax; a small `unified`/rehype pipeline turns them into semantic HTML with graceful fallbacks.
+- **Web + ATS-friendly PDF from one source:** Every build prints `/resume/` via headless Chromium into a tagged, selectable two-page PDF and fails CI if the page count drifts.
+- **Security & accessibility by default:** Strict CSP (`script-src 'none'`, no inline styles), self-hosted variable fonts, WCAG AA+ contrast across dark screen and light print palettes, and automated post-build Playwright + `axe-core` verification in CI.
+- **Search & AI ready:** Schema.org JSON-LD, git-backed sitemap `<lastmod>`, `/llms.txt`, and `/resume.md` with a canonical `Link` header.
 
 ```
 dist/
   index.html                       ← home page
-  resume/index.html
-  resume/jeremytondo-resume.pdf   ← stable URL; never rename
+  resume/index.html                ← web resume
+  resume/jeremytondo-resume.pdf    ← stable URL; never rename
+  resume.md                        ← raw Markdown copy (canonical → /resume/)
+  llms.txt                         ← plain-text site map for AI tools
+  sitemap.xml                      ← public URLs with git commit lastmod
   404.html                         ← served for unknown paths
 ```
 
@@ -50,7 +59,7 @@ headings and entries can be reworded or reordered freely:
 | `### Title` under the 1st `##` | One entry |
 | Paragraph under an entry | One-liner |
 | List under an entry | Example pills: a linked item is a link pill, a plain item (`internal only`) a muted pill; no list, no pills |
-| 2nd `##` with one `### [Title](url) (stack)` | Now building panel: the title and a "view on github" line link to the repo, the `·`-separated stack in the parentheses shows as pills, paragraph is the body |
+| 2nd `##` with one `### [Title](url) (stack)` | Now building panel: the title and a link line point to the repo, the `·`-separated stack in the parentheses shows as pills, paragraph is the body |
 | 3rd `##` | Contact line above the footer; a link in it gets an accent underline |
 | Any further `##` | Plain heading and text |
 
@@ -73,52 +82,51 @@ the templates (`src/components/`); positions and the page title and description 
   footer.
 - `src/styles/resume.css` styles the resume: dark on screen, light in print, with `@page`
   rules for Letter paper.
-- `scripts/build-pdf.mjs` runs after `astro build`: it serves `dist/`, prints `/resume/` with
+- `scripts/build-pdf.ts` runs after `astro build`: it serves `dist/`, prints `/resume/` with
   headless Chromium (Playwright) and writes the PDF. The text stays selectable for ATS
   parsing. It fails the build if the PDF isn't exactly `resume.pages` long.
 - `src/pages/sitemap.xml.ts` writes `/sitemap.xml` (the two pages and the PDF; add new pages
   there), and `public/robots.txt` points to it.
-- `scripts/make-images.mjs` (`npm run images`) draws the link-preview card
+- `scripts/make-images.ts` (`npm run images`) draws the link-preview card
   (`public/og.png`) and the home-screen icon (`public/apple-touch-icon.png`) in the site's
   fonts and colors. Run it after changing the name or role in `src/site.config.ts` or the
   favicon, and commit the PNGs.
 
 ## Commands
 
-Uses Node 26 (`.node-version`). `npm install` also downloads Chromium for the PDF step.
+Uses Node 26 (`.node-version`).
 
 ```sh
 npm install
 npm run dev        # http://localhost:4321 (no PDF in dev)
+npm test           # unit tests and type-check (no browser required)
+npm run setup:pdf  # install Playwright's Chromium once for PDF builds & e2e checks
 npm run build      # site and PDF into dist/
+npm run test:e2e   # post-build Playwright + axe-core smoke checks against dist/
 npm run preview    # serve dist/ the way Cloudflare does, headers included (run build first)
-npm test           # tests and type-check
 ```
 
-`dev` and `preview` only listen on localhost. To open them from a phone or laptop on the
-tailnet, publish the port with Tailscale once (it stays on until you turn it off):
-
-```sh
-tailscale serve --bg --https=8443 http://localhost:4321   # https://<machine>.<tailnet>.ts.net:8443
-tailscale serve --https=8443 off                          # to stop
-```
+`dev` and `preview` listen on localhost only. To test from another device on a Tailscale
+tailnet, forward the port with `tailscale serve --bg --https=8443 http://localhost:4321`
+(stop with `tailscale serve --https=8443 off`).
 
 ## Deploy: Cloudflare Workers
 
 The site deploys as a static-assets Worker (no Worker code). [`wrangler.jsonc`](wrangler.jsonc)
 points Cloudflare at `dist/` and serves `404.html` for unknown paths. `public/_headers` sets
 the security headers (the CSP allows no inline scripts or styles, so `astro.config.mjs` keeps
-CSS in files) and long-lived caching for the hashed files in `/_astro/`. The PDF is served without the CSP, so
-browsers' built-in PDF viewers can open it (the Download PDF button opens it in a new tab).
+CSS in files) and long-lived caching for the hashed files in `/_astro/`. The PDF is served without
+the CSP (retaining `X-Frame-Options: DENY`), so browsers' built-in PDF viewers can open it (the
+Download PDF button opens it in a new tab).
 
-GitHub Actions builds and deploys it ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+GitHub Actions builds, verifies, and deploys it ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 Cloudflare's own Workers Builds can't run the PDF step: its image lacks Chromium's system
 libraries and has no root to install them.
 
-- **Pull requests:** `npm test` and `npm run build`. The resume PDF is uploaded as the
-  `resume-pdf` artifact on the run's summary page (kept 14 days) so you can check it before
-  merging. `wrangler versions upload` then uploads a preview version that serves no production
-  traffic, and a PR comment (updated on each push) links to it:
+- **Pull requests:** `npm test`, `npm run build`, and `npm run test:e2e`. The resume PDF is
+  uploaded as the `resume-pdf` artifact on the run's summary page (kept 14 days) so you can
+  check it before merging. `wrangler versions upload` then uploads a preview version that
+  serves no production traffic, and a PR comment (updated on each push) links to it:
   - a branch URL, `<branch>-jeremytondo-com.<subdomain>.workers.dev`, that always serves the
     branch's latest push;
   - a URL for that one commit.
@@ -127,9 +135,7 @@ libraries and has no root to install them.
 - **Push to `main`:** the same, then `npx wrangler deploy` publishes `dist/`. To redeploy
   without a commit, run the workflow by hand on `main` (Actions → CI → Run workflow).
 
-The workflow uses Node from `.node-version` and caches npm and Playwright's Chromium. On a cache
-hit the `postinstall` download does nothing, and `npx playwright install --with-deps chromium`
-only adds the system libraries.
+The workflow uses Node from `.node-version` and caches npm and Playwright's Chromium.
 
 One-time setup:
 
@@ -146,3 +152,9 @@ One-time setup:
 The custom domain `jeremytondo.com` is attached on the Worker's **Domains** tab (Add Domain), not
 in `wrangler.jsonc`, so deploys leave it alone and the API token needs no zone permissions. Add
 `www.jeremytondo.com` the same way if wanted.
+
+## License
+
+Code is released under the [MIT License](LICENSE). Personal content and brand assets
+(`home.md`, `resume.md`, `public/og.png`, `public/favicon.svg`, `public/apple-touch-icon.png`)
+remain all rights reserved.

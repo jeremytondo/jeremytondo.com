@@ -527,7 +527,14 @@
     gap: 4px 20px;
   }
   .timeline > li {
-    display: contents;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+    align-items: baseline;
+  }
+  .timeline > li.timeline__plain {
+    display: block;
   }
   .timeline__org,
   .timeline__roles,

@@ -9,9 +9,11 @@ interface Props {
   as?: 'p' | 'h2';
   id?: string;
   label?: string;
+  /** Decorative prompts (e.g. `whoami`) are hidden from screen readers. */
+  decorative?: boolean;
 }
 
-const { command, as: Tag = 'p', id, label } = Astro.props;
+const { command, as: Tag = 'p', id, label, decorative = false } = Astro.props;
 ---
 
 {
@@ -23,7 +25,7 @@ const { command, as: Tag = 'p', id, label } = Astro.props;
       </span>
     </Tag>
   ) : (
-    <Tag class="prompt" id={id}>
+    <Tag class="prompt" id={id} aria-hidden={decorative ? 'true' : undefined}>
       <span class="prompt__sigil" aria-hidden="true">$</span> {command}
     </Tag>
   )

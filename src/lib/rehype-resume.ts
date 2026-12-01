@@ -250,16 +250,15 @@ function pageHead(name: string, email: string | null, pages: number, continued: 
 function continuedHead(entry: Element): Element | null {
   const head = entry.children.find((n) => isElement(n, 'header') && hasClass(n, 'entry-head'));
   const heading = entry.children.find((n) => isElement(n) && /^h[2-6]$/.test(n.tagName));
-  const source = isElement(head) ? head : isElement(heading) ? heading : null;
-  if (!source) return null;
   const title = isElement(head) ? head.children.find((n) => isElement(n) && /^h[2-6]$/.test(n.tagName)) : heading;
+  if (!title) return null;
   const dates = isElement(head) ? head.children.find((n) => isElement(n) && hasClass(n, 'dates')) : undefined;
   return el('div', ['entry-head', 'entry-head--continued'], [
     el('span', 'entry-head__title', [
-      el('span', 'entry-head__name', [text(toString(title as Element))]),
+      el('span', 'entry-head__name', [text(toString(title))]),
       el('span', 'entry-head__continued', [text('continued')]),
     ]),
-    ...(dates ? [el('span', 'dates', [text(toString(dates as Element))])] : []),
+    ...(dates ? [el('span', 'dates', [text(toString(dates))])] : []),
   ]);
 }
 
@@ -267,13 +266,14 @@ function insertPageBreak(section: Element, at: PageBreak, pages: number, name: s
   const entries = section.children.filter((n): n is Element => isElement(n, 'section'));
   const entry = entries[at.entry];
   if (!entry) return;
-  const roles = entry.children.filter((n) => isElement(n, 'p') && hasClass(n, 'role'));
-  if (at.role > 0 && roles[at.role]) {
-    const index = entry.children.indexOf(roles[at.role]);
-    entry.children.splice(index, 0, pageHead(name, email, pages, continuedHead(entry)));
-  } else {
+  if (at.role === 0) {
     section.children.splice(section.children.indexOf(entry), 0, pageHead(name, email, pages, null));
+    return;
   }
+  const roles = entry.children.filter((n) => isElement(n, 'p') && hasClass(n, 'role'));
+  const target = roles[at.role];
+  if (!target) return;
+  entry.children.splice(entry.children.indexOf(target), 0, pageHead(name, email, pages, continuedHead(entry)));
 }
 
 export default function rehypeResume(options: ResumeOptions = {}) {

@@ -10,9 +10,9 @@ import '../styles/home.css';
 <Base title={`Page not found | ${site.name}`} description="This page doesn’t exist.">
   <div class="home">
     <SiteHeader />
-    <main>
+    <main id="main">
       <section class="hero not-found">
-        <Prompt command="cd ./this-page" />
+        <Prompt command="cd ./this-page" decorative />
         <h1 class="hero__headline">This page doesn’t exist.</h1>
         <p class="hero__lede">It may have moved. Try the <a href="/">home page</a> or the <a href="/resume/">resume</a>.</p>
       </section>

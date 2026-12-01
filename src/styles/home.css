@@ -3,11 +3,8 @@
  * the site header and footer live in base.css.
  */
 
-:root:has(.home) {
-  --section-gap: clamp(72px, 9vw, 128px);
-}
-
 .home {
+  --section-gap: clamp(72px, 9vw, 128px);
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 var(--gutter);

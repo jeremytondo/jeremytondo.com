@@ -8,11 +8,12 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { site } from '../src/site.config.ts';
 
-const font = (path) => `data:font/woff2;base64,${readFileSync(new URL(`../node_modules/${path}`, import.meta.url)).toString('base64')}`;
+const font = (path: string) =>
+  `data:font/woff2;base64,${readFileSync(new URL(`../node_modules/${path}`, import.meta.url)).toString('base64')}`;
 const sans = font('@fontsource-variable/geist/files/geist-latin-wght-normal.woff2');
 const mono = font('@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2');
 const host = new URL(site.url).host;
-const escape = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const card = `<!doctype html>
 <style>

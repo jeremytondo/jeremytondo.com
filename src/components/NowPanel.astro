@@ -7,10 +7,17 @@ interface Props {
 }
 
 const { now } = Astro.props;
-/** `https://github.com/a/b` → `view on github`: short enough to never wrap, whatever the repo's name. */
+const HOST_LABELS: Record<string, string> = {
+  'github.com': 'github',
+  'gitlab.com': 'gitlab',
+  'codeberg.org': 'codeberg',
+};
+
+/** `https://github.com/a/b` → `view on github`; unknown hosts keep their full hostname. */
 const linkLabel = (href: string) => {
   const host = URL.parse(href)?.hostname.replace(/^www\./, '');
-  return host ? `view on ${host.split('.')[0]}` : 'view project';
+  if (!host) return 'view project';
+  return `view on ${HOST_LABELS[host] ?? host}`;
 };
 /** `go · fedora bootc · mise` → one muted pill per tool, so the list never wraps mid-item. */
 const tools = (stack: string) => stack.split(/\s*[·,]\s*/).filter(Boolean);

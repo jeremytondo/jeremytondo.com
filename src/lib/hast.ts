@@ -21,7 +21,8 @@ export const isElement = (node: ElementContent | undefined, tagName?: string): n
 
 export const allText = (nodes: ElementContent[]): nodes is Text[] => nodes.every((n) => n.type === 'text');
 
-const BLOCK = /^(?:address|article|aside|blockquote|details|div|dl|figure|h[1-6]|hr|ol|p|pre|section|table|ul)$/;
+const BLOCK =
+  /^(?:address|article|aside|blockquote|details|div|dl|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|ul)$/;
 
 /**
  * A list item's inline content, whitespace included, or null when it holds
@@ -69,6 +70,7 @@ export function typography(tree: Root | Element) {
       } else if (child.type === 'element' && child.tagName !== 'code' && child.tagName !== 'pre') {
         if (BLOCK.test(child.tagName)) previous = ' ';
         walk(child);
+        if (BLOCK.test(child.tagName)) previous = ' ';
       }
     }
   };
