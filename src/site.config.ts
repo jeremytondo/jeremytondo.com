@@ -57,11 +57,11 @@ export const site = {
     pdfFilename: 'jeremytondo-resume.pdf',
     /**
      * Where the printed resume moves on to page 2, by position: before the
-     * second role (index 1) of the first entry (index 0) in the experience
-     * section. Page 2 then opens with a running head and "Google continued".
-     * Move this if resume.md grows or shrinks enough to shift the break.
+     * second entry (index 1) in the experience section, so page 2 opens with
+     * the running head and the earlier Google role. Move this if resume.md
+     * grows or shrinks enough to shift the break.
      */
-    pageBreak: { layout: 'experience', entry: 0, role: 1 },
+    pageBreak: { layout: 'experience', entry: 1, role: 0 },
     /** The PDF must come out at exactly this many pages, or the build fails. */
     pages: 2,
     /**

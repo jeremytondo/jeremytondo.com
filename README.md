@@ -20,7 +20,7 @@ syntax. Layout comes from heading position, so headings can be reworded freely:
 | --- | --- |
 | `#` (1st) + bold line + `a \| b \| c` line + paragraph | Masthead: name, tagline, contact lines (emails and URLs become links), summary, Download PDF button |
 | 1st `##` with `###` children | "What I do" panel, 2 × 2 when there's room (one column on phones and narrow tablets) |
-| 2nd `##` with `### Org (dates)` → `**Role**` → bullets | Experience entries |
+| 2nd `##` with `### Org - Role (dates)` → bullets (or `### Org (dates)` → `**Role**`) | Experience entries |
 | 3rd and 5th `##` with `- **Org** - Role (dates)` items | Org / role / dates rows ("Where else I've been", "Education") |
 | 4th `##` | Paragraph and bullets ("Side projects") |
 | Any further `##` | Default stacked section |
@@ -31,9 +31,9 @@ Year ranges get an en dash and apostrophes curl at build time, so `resume.md` ca
 (`resume.sectionLayouts`), alongside the page title, meta description and PDF filename.
 
 The PDF is two Letter pages (`resume.pages`). Page 2 starts at `resume.pageBreak` in
-`src/site.config.ts` (today: before Google's second role), with a running head and a "Google
-continued" line. If an edit changes the page count, the build fails, so CI never deploys a
-resume that doesn't fit: trim the text or move the break.
+`src/site.config.ts` (today: before the second Google role), with a running head. If an edit
+changes the page count, the build fails, so CI never deploys a resume that doesn't fit: trim the
+text or move the break.
 
 ## Editing the home page
 

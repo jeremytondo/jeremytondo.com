@@ -11,7 +11,8 @@ import { allText, classes, hasClass, inlineContent, isElement, meaningful, PAREN
  * - Masthead: first bold-only paragraph → tagline; a `a | b | c` paragraph →
  *   contact list (emails and URLs become links); remaining paragraphs →
  *   summary, then an optional download link.
- * - Headings ending in `(…)` → `<header>` with the title and a dates element.
+ * - Headings ending in `(…)` → `<header>` with the title and a dates element;
+ *   an `Org - Role` title splits into org, en-dash separator, and role spans.
  * - Timeline items `**Org** - Role; Role (dates)` → org / roles / dates.
  * - Bold-only paragraphs elsewhere → role labels; `**Role** (dates)` → a role
  *   label with its own dates.
@@ -162,6 +163,9 @@ function masthead(section: Element, download?: ResumeOptions['download']): strin
   return email ? toString(email) : null;
 }
 
+/** `Org - Role` inside a dated heading (spaces around the dash keep hyphenated words intact). */
+const HEADING_ROLE = /^(.+?)\s+[-–—]\s+(.+)$/;
+
 function headingWithDates(parent: Element) {
   parent.children = parent.children.map((node) => {
     if (!isElement(node) || !/^h[2-6]$/.test(node.tagName)) return node;
@@ -171,7 +175,16 @@ function headingWithDates(parent: Element) {
     const match = PAREN_END.exec(value);
     const title = match ? value.slice(0, match.index).trim() : '';
     if (!match || !title) return node;
-    node.children = [text(title)];
+    const split = HEADING_ROLE.exec(title);
+    node.children = split
+      ? [
+          el('span', 'entry-head__org', [text(split[1].trim())]),
+          text(' '),
+          el('span', 'entry-head__sep', [text('–')], { ariaHidden: 'true' }),
+          text(' '),
+          el('span', 'entry-head__role', [text(split[2].trim())]),
+        ]
+      : [text(title)];
     return el('header', 'entry-head', [node, el('span', 'dates', [text(match[1].trim())])]);
   });
 }
