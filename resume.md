@@ -46,7 +46,7 @@ I believe AI is the future of how we create, and the key to great work is helpin
 
 ### Digitas - VP, Director of Technology (2012-2014)
 
-- Built the creative technology practice from the ground up for Digitas's new San Francisco office.
+- Built the creative technology practice from the ground up for the new Digitas San Francisco office.
 - Architected inventive client builds on tight timelines, including a centralized provisioning and two-way bulk SMS platform powering Taco Bell's "Breakfast Phone" influencer campaign.
 
 ### Digitas - Technical Program Manager (2006-2012)
