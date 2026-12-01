@@ -6,7 +6,7 @@ export const site = {
   url: 'https://jeremytondo.com',
   name: 'Jeremy Margaritondo',
   /** Used for the share card and its alt text. */
-  role: 'Creative technologist and leader',
+  role: 'Creative technologist, maker, and engineering leader',
   linkedin: 'https://www.linkedin.com/in/jeremytondo/',
   github: 'https://github.com/jeremytondo',
   email: 'jeremy@tondo.email',
@@ -24,20 +24,24 @@ export const site = {
     alumniOf: 'Michigan State University',
     knowsAbout: [
       'UX engineering',
+      'Design engineering',
       'Engineering management',
+      'Technical leadership',
       'Front-end development',
       'Creative technology',
+      'Prototyping',
       'Interactive experiences',
       'Design systems',
       'Web accessibility',
       'AI-assisted software development',
+      'Agentic coding',
     ],
   },
 
   home: {
-    title: 'Jeremy Margaritondo | Creative Technologist & Leader',
+    title: 'Jeremy Margaritondo | Creative Technologist, Maker & Engineering Leader',
     description:
-      'Creative technologist and leader. 25+ years turning ambitious ideas into products and experiences used by more than a billion people.',
+      'Creative technologist, maker, and engineering leader. 25+ years turning ambitious ideas into products and experiences used by more than a billion people.',
     /** Same idea as `resume.sectionLayouts`, for home.md. */
     sectionLayouts: {
       1: ['hero'],
@@ -48,7 +52,7 @@ export const site = {
   resume: {
     title: 'Resume | Jeremy Margaritondo',
     description:
-      'Creative technologist and leader: 25+ years building teams and products, most recently as Senior UX Engineering Manager at Google.',
+      'Creative technologist, maker, and engineering leader: 25+ years building teams, platforms, and interactive experiences, most recently as Senior UX Engineering Manager at Google.',
     // Published at /resume/<pdfFilename>. This URL is shared externally — never rename it.
     pdfFilename: 'jeremytondo-resume.pdf',
     /**

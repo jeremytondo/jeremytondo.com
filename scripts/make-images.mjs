@@ -27,7 +27,7 @@ const card = `<!doctype html>
   .mono { font-family: 'Geist Mono'; font-size: 26px; color: #8e9197; }
   .accent { color: #8ab4ff; }
   h1 { margin: 24px 0 0; font-size: 104px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; }
-  p.role { margin: 28px 0 0; font-size: 44px; letter-spacing: -0.02em; color: #a9acb2; }
+  p.role { margin: 28px 0 0; font-size: 40px; letter-spacing: -0.02em; color: #a9acb2; }
   .caret { display: inline-block; width: 0.4em; height: 1em; margin-left: 0.12em; vertical-align: -0.14em; background: #8ab4ff; }
 </style>
 <div class="mono">~/<span style="color:#e8e6e1">jeremytondo</span></div>
