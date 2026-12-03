@@ -1,5 +1,5 @@
 // Cloudflare Workers config. The site is static: no Worker script, just the
-// files `npm run build` writes to dist/ (including dist/_headers).
+// files `npm run build` writes to dist/ (including dist/_headers and dist/_redirects).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Must match the Worker's name in the Cloudflare dashboard.
@@ -13,6 +13,9 @@
   "preview_urls": true,
   "assets": {
     "directory": "./dist",
+    // Serve folder index pages without a trailing slash (/resume → dist/resume/index.html).
+    // public/_redirects upgrades /resume/ → /resume from Cloudflare's default 307 to a 301.
+    "html_handling": "drop-trailing-slash",
     // Unknown paths get dist/404.html with a 404 status.
     "not_found_handling": "404-page"
   },

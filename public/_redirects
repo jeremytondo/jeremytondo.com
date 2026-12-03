@@ -1,0 +1,3 @@
+# Cloudflare's built-in html_handling redirects trailing slashes with 307 (temporary).
+# Use an explicit 301 so search engines treat /resume as the permanent canonical URL.
+/resume/ /resume 301

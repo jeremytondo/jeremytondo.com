@@ -13,7 +13,7 @@
 # resume page, so the same resume isn't indexed twice.
 /resume.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://jeremytondo.com/resume/>; rel="canonical"
+  Link: <https://jeremytondo.com/resume>; rel="canonical"
 
 # The PDF opens in the browser's viewer, which a page CSP (object-src 'none') can block.
 /resume/*.pdf

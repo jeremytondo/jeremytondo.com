@@ -20,7 +20,7 @@ describe('built site smoke & accessibility', () => {
     await server?.close();
   });
 
-  for (const path of ['/', '/resume/', '/404.html']) {
+  for (const path of ['/', '/resume', '/404.html']) {
     test(`${path} loads cleanly and passes WCAG 2.1 AA`, async () => {
       const context = await browser.newContext();
       const page = await context.newPage();
@@ -43,11 +43,13 @@ describe('built site smoke & accessibility', () => {
         assert.equal(await page.locator('a.skip-link[href="#main"]').count(), 1);
         assert.equal(await page.locator('main#main').count(), 1);
 
-        // Every internal link resolves in dist/.
+        // Every internal link resolves in dist/ without a trailing slash (except "/").
         const internalHrefs = await page.locator('a[href^="/"]').evaluateAll((els) =>
           els.map((el) => el.getAttribute('href')!).filter(Boolean),
         );
         for (const href of new Set(internalHrefs)) {
+          const pathname = href.split(/[?#]/)[0];
+          assert.ok(pathname === '/' || !pathname.endsWith('/'), `trailing-slash internal link ${href} on ${path}`);
           const res = await fetch(`${server.url}${href}`);
           assert.equal(res.status, 200, `broken internal link ${href} on ${path}`);
         }
@@ -129,10 +131,10 @@ describe('built site smoke & accessibility', () => {
           assert.equal(await section.locator(`a[href="mailto:${site.email}"]`).count() >= 1, true);
           assert.equal(await section.locator(`a[href="${site.linkedin}"]`).count(), 1);
           assert.equal(await section.locator(`a[href="${site.github}"]`).count(), 1);
-          assert.equal(await page.locator('footer.site-footer a[href="/resume/"]').count(), 0, 'home footer should not link resume');
+          assert.equal(await page.locator('footer.site-footer a[href="/resume"]').count(), 0, 'home footer should not link resume');
         }
 
-        if (path === '/resume/') {
+        if (path === '/resume') {
           assert.equal(await page.locator('header.site-header nav a[href="/"]').count(), 0, 'resume nav should not repeat home');
           assert.equal(await page.locator('footer.site-footer a[href="/"]').count(), 0, 'resume footer should not link home');
         }
@@ -146,13 +148,20 @@ describe('built site smoke & accessibility', () => {
     const pdfPath = `/resume/${site.resume.pdfFilename}`;
 
     const sitemap = await (await fetch(`${server.url}/sitemap.xml`)).text();
-    for (const loc of ['/', '/resume/', pdfPath]) {
+    for (const loc of ['/', '/resume', pdfPath]) {
       assert.ok(sitemap.includes(`<loc>${new URL(loc, site.url).href}</loc>`), `sitemap missing ${loc}`);
     }
 
     const llms = await (await fetch(`${server.url}/llms.txt`)).text();
     assert.ok(llms.includes('/resume.md'));
     assert.ok(llms.includes(pdfPath));
+    assert.ok(llms.includes(`(${new URL('/resume', site.url).href})`));
+
+    const redirects = readFileSync('dist/_redirects', 'utf8');
+    assert.match(redirects, /^\/resume\/\s+\/resume\s+301$/m);
+
+    const headers = readFileSync('dist/_headers', 'utf8');
+    assert.ok(headers.includes(`Link: <${new URL('/resume', site.url).href}>; rel="canonical"`));
 
     const resumeMd = await (await fetch(`${server.url}/resume.md`)).text();
     assert.equal(resumeMd, readFileSync('resume.md', 'utf8'));

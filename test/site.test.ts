@@ -14,7 +14,7 @@ test('structured data still matches resume.md', () => {
 });
 
 test('structured data links the page to the person', () => {
-  const data = structuredData({ url: 'https://jeremytondo.com/resume/', title: 'T', description: 'D' });
+  const data = structuredData({ url: 'https://jeremytondo.com/resume', title: 'T', description: 'D' });
   const [person, website, page] = data['@graph'];
   assert.equal(person['@type'], 'Person');
   assert.equal(page['@type'], 'ProfilePage');
