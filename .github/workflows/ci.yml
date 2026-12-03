@@ -106,7 +106,7 @@ jobs:
           | --- | --- |
           | Branch | $ALIAS_URL |
           | This commit (\`${HEAD_SHA:0:7}\`) | $VERSION_URL |
-          | Resume | $ALIAS_URL/resume/ |
+          | Resume | $ALIAS_URL/resume |
           | Resume PDF | $ALIAS_URL/resume/$pdf |
 
           The branch URL always serves the latest push to this PR."

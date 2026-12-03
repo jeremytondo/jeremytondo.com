@@ -14,7 +14,7 @@ dist/
   index.html                       ← home page
   resume/index.html                ← web resume
   resume/jeremytondo-resume.pdf    ← stable URL; never rename
-  resume.md                        ← raw Markdown copy (canonical → /resume/)
+  resume.md                        ← raw Markdown copy (canonical → /resume)
   llms.txt                         ← plain-text site map for AI tools
   sitemap.xml                      ← public URLs with git commit lastmod
   404.html                         ← served for unknown paths
@@ -82,7 +82,7 @@ the templates (`src/components/`); positions and the page title and description 
   footer.
 - `src/styles/resume.css` styles the resume: dark on screen, light in print, with `@page`
   rules for Letter paper.
-- `scripts/build-pdf.ts` runs after `astro build`: it serves `dist/`, prints `/resume/` with
+- `scripts/build-pdf.ts` runs after `astro build`: it serves `dist/`, prints `/resume` with
   headless Chromium (Playwright) and writes the PDF. The text stays selectable for ATS
   parsing. It fails the build if the PDF isn't exactly `resume.pages` long.
 - `src/pages/sitemap.xml.ts` writes `/sitemap.xml` (the two pages and the PDF; add new pages

@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   site: 'https://jeremytondo.com',
-  trailingSlash: 'always',
+  trailingSlash: 'never',
   // CSS always ships as files, never inline <style>, so the CSP (public/_headers)
   // can forbid inline styles.
   build: { format: 'directory', inlineStylesheets: 'never' },

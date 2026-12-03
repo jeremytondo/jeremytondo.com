@@ -39,7 +39,7 @@ try {
     if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
   });
 
-  await page.goto(`${server.url}/resume/`, { waitUntil: 'networkidle' });
+  await page.goto(`${server.url}/resume`, { waitUntil: 'networkidle' });
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(() => document.fonts.ready);
   if (failed.length) throw new Error(`Resources failed to load:\n${failed.join('\n')}`);

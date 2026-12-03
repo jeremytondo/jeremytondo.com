@@ -18,7 +18,7 @@ ${site.name} is a ${person.jobTitle} at ${person.worksFor.name}.
 
 - [Resume (Markdown)](${url('/resume.md')}): the full resume as plain Markdown
 - [Resume (PDF)](${url(`/resume/${site.resume.pdfFilename}`)}): the same resume as a two-page PDF
-- [Resume (web)](${url('/resume/')})
+- [Resume (web)](${url('/resume')})
 
 ## Site
 

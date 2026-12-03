@@ -12,7 +12,7 @@ import { site } from '../site.config';
  */
 const pages = [
   { path: '/', content: ['home.md'] },
-  { path: '/resume/', content: ['resume.md'] },
+  { path: '/resume', content: ['resume.md'] },
   { path: `/resume/${site.resume.pdfFilename}`, content: ['resume.md'] },
 ];
 
