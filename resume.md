@@ -2,7 +2,7 @@
 
 **Creative Technologist · Maker · Engineering Leader**
 
-jeremy@tondo.email | jeremytondo.com | linkedin.com/in/jeremytondo | github.com/jeremytondo
+hi.jeremytondo@gmail.com | jeremytondo.com | linkedin.com/in/jeremytondo | github.com/jeremytondo
 
 For more than 25 years, from front-end engineer to Senior UX Engineering Manager at Google, I've built teams, platforms, and interactive experiences used by over a billion people. I'm a maker at heart who loves teaming up with product, design, and engineering partners to come up with ideas and turn them into something real.
 
