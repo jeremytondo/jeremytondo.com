@@ -9,7 +9,7 @@ export const site = {
   role: 'Creative technologist, maker, and engineering leader',
   linkedin: 'https://www.linkedin.com/in/jeremytondo/',
   github: 'https://github.com/jeremytondo',
-  email: 'jeremy@tondo.email',
+  email: 'hi.jeremytondo@gmail.com',
 
   /**
    * Structured data (schema.org Person) emitted as JSON-LD on every indexed

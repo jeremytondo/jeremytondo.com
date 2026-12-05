@@ -60,6 +60,6 @@ Outside Google, I’m a partner and engineering lead at an early-stage startup h
 
 ## Contact
 
-Want to chat? [Say hello.](mailto:jeremy@tondo.email)
+Want to chat? [Say hello.](mailto:hi.jeremytondo@gmail.com)
 
 And if you actually enjoy reading resumes, I have questions, but [have at it](/resume).
