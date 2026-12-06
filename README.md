@@ -9,17 +9,6 @@ JavaScript at all.
 I used Astro, mainly as a quick way to set up a build pipeline so I could keep my content in markdown
 files and render it out in whatever formats I wanted. Other than that, it's dirt simple.
 
-```
-dist/
-  index.html                       ← home page
-  resume/index.html                ← web resume
-  resume/jeremytondo-resume.pdf    ← stable URL; never rename
-  resume.md                        ← raw Markdown copy (canonical → /resume)
-  llms.txt                         ← plain-text site map for AI tools
-  sitemap.xml                      ← public URLs with git commit lastmod
-  404.html                         ← served for unknown paths
-```
-
 ## Editing content
 
 Edit `home.md` or `resume.md` and push to `main`. Both are plain Markdown (no front matter or custom syntax). Layout comes from heading position, so headings and entries can be reworded or reordered freely, and unmatched lines fall back to plain text instead of breaking the build.
