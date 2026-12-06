@@ -1,8 +1,6 @@
 # jeremytondo.com
 
-Source for **[jeremytondo.com](https://jeremytondo.com)**, a zero-JavaScript Astro static site deployed to Cloudflare Workers Static Assets.
-
-## Highlights
+Source for **[jeremytondo.com](https://jeremytondo.com)**
 
 Anyone can create crazy cool personal sites with AI these days. I wanted to do the opposite. I tried
 to create something incredibly simple. Just plain old HTML and CSS. Nothing fancy. In fact, there's no
