@@ -32,10 +32,6 @@ Collaborations with Google product and marketing teams that turned emerging tech
 - [where on earth is carmen sandiego?](https://experiments.withgoogle.com/where-on-earth)
 - [emoji scavenger hunt](https://blog.tensorflow.org/2018/10/how-we-built-emoji-scavenger-hunt-using-tensorflow-js.html)
 
-### DeepMind & Year in Search
-
-An internal AI video tool I built in close partnership with Google DeepMind, turning an experimental model into a practical way to reframe footage between portrait and landscape and remove brand logos for Google’s annual "Year in Search" film.
-
 ### Doodles platform
 
 A ground-up rebuild of Google’s 15-year-old Doodle CMS and the infrastructure serving Doodles across web, iOS, and Android. Paired with a new interactive Doodle platform built to better align with the Search product and support richer back-end, personalized, and AI-driven experiences.
@@ -47,6 +43,10 @@ An internal series of talks, workshops, and Q&As helping creative teams make sen
 ### Marketing web standards
 
 Enabling Google Marketing to partner with external agencies across thousands of launches while maintaining Google’s high bar for engineering, UX, accessibility, security, and privacy. Built on agency training, a practical review process, and a shared design system and component library.
+
+### DeepMind & Year in Search
+
+An internal AI video tool I built in close partnership with Google DeepMind, turning an experimental model into a practical way to reframe footage between portrait and landscape and remove brand logos for Google’s annual "Year in Search" film.
 
 ## Now building
 
