@@ -42,7 +42,7 @@ A ground-up rebuild of Google’s 15-year-old Doodle CMS and the infrastructure 
 
 ### ARC: AI + Radical Creativity
 
-An internal series of talks, workshops, and Q&As helping creative teams understand how AI tools and systems work and inspiring them with new ways to put AI to use in their work.
+An internal series of talks, workshops, and Q&As helping creative teams make sense of AI tools and systems and inspiring new ways to put them to use.
 
 ### Marketing web standards
 

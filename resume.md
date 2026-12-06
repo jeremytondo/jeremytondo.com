@@ -35,7 +35,7 @@ I believe AI is the future of how we create, and the key to great work is helpin
 - Partnered with Google DeepMind and personally built an internal tool using an experimental AI model to reframe video between portrait and landscape and remove logos, now used to edit Google's annual "Year in Search" film.
 - Guided engineering for a cross-functional experiments team that partnered directly with product and marketing teams to showcase new capabilities and seed real features, including [Expressive Captions](https://www.android.com/accessibility/expressive-captions/) on Android, [Emoji Scavenger Hunt](https://blog.tensorflow.org/2018/10/how-we-built-emoji-scavenger-hunt-using-tensorflow-js.html) with TensorFlow.js, and [Where on Earth is Carmen Sandiego?](https://experiments.withgoogle.com/where-on-earth) on Google Earth.
 - Led the rapid-response engineering team that built and launched Google's public COVID-19 information site under intense timelines and high public visibility, coordinating across internal product teams and government partners.
-- Co-led ARC (AI + Radical Creativity), an internal series of talks, workshops, and Q&As helping creative teams understand how AI tools and systems work and inspiring them with new ways to put AI to use in their work.
+- Co-led ARC (AI + Radical Creativity), an internal series of talks, workshops, and Q&As helping creative teams make sense of AI tools and systems and inspiring new ways to put them to use.
 
 ### Google - Global Agency Technical Liaison Lead (2014-2019)
 
