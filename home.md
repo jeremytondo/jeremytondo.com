@@ -4,7 +4,7 @@ Turning ambitious ideas into products and experiences used by more than a billio
 
 - me: jeremy margaritondo
 - at: google
-- role: senior ux engineering manager
+- role: senior staff ux engineering manager
 - uptime: 25y+
 
 ## Selected work
