@@ -4,7 +4,7 @@
 
 hi.jeremytondo@gmail.com | jeremytondo.com | linkedin.com/in/jeremytondo | github.com/jeremytondo
 
-For more than 25 years, from front-end engineer to Senior UX Engineering Manager at Google, I've built teams, platforms, and interactive experiences used by over a billion people. I'm a maker at heart who loves teaming up with product, design, and engineering partners to come up with ideas and turn them into something real.
+For more than 25 years, from front-end engineer to Senior Staff UX Engineering Manager at Google, I've built teams, platforms, and interactive experiences used by over a billion people. I'm a maker at heart who loves teaming up with product, design, and engineering partners to come up with ideas and turn them into something real.
 
 ## What I do
 
@@ -26,7 +26,7 @@ I believe AI is the future of how we create, and the key to great work is helpin
 
 ## What I've accomplished
 
-### Google - Senior UX Engineering Manager (2019-present)
+### Google - Senior Staff UX Engineering Manager (2019-present)
 
 - Managed Google's Brand Studio UX Engineering team (FTEs plus a ~15-person extended-workforce team), shipping flagship sites like [about.google](https://about.google) and [blog.google](https://blog.google), each serving 20M+ monthly visitors.
 - Directed UX engineering for interactive Google Doodles, including the [2025 Halloween Pac-Man game](https://doodles.google/doodle/pac-man-halloween-2025-edition/) and [Most Searched Playground](https://searchplayground.google/), along with playful Search Easter eggs like [Northern Lights](https://www.google.com/search?q=northern+lights).

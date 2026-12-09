@@ -19,7 +19,7 @@ export const site = {
    * test/site.test.ts checks these names still appear there.
    */
   person: {
-    jobTitle: 'Senior UX Engineering Manager',
+    jobTitle: 'Senior Staff UX Engineering Manager',
     worksFor: { name: 'Google', url: 'https://about.google' },
     alumniOf: 'Michigan State University',
     knowsAbout: [
@@ -52,7 +52,7 @@ export const site = {
   resume: {
     title: 'Resume | Jeremy Margaritondo',
     description:
-      'Creative technologist, maker, and engineering leader: 25+ years building teams, platforms, and interactive experiences, most recently as Senior UX Engineering Manager at Google.',
+      'Creative technologist, maker, and engineering leader: 25+ years building teams, platforms, and interactive experiences, most recently as Senior Staff UX Engineering Manager at Google.',
     // Published at /resume/<pdfFilename>. This URL is shared externally — never rename it.
     pdfFilename: 'jeremytondo-resume.pdf',
     /**
