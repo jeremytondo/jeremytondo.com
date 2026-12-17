@@ -71,12 +71,13 @@ jobs:
 
       # A new Worker version that serves no production traffic, reachable at a per-commit URL
       # and at a per-branch alias (<branch>-jeremytondo-com.<subdomain>.workers.dev) that
-      # Wrangler derives from WORKERS_CI_BRANCH, as Workers Builds does. Skipped for PRs
-      # from forks, which don't get the secrets.
+      # Wrangler derives from WORKERS_CI_BRANCH, as Workers Builds does. Fork and
+      # Dependabot PRs don't receive the Cloudflare secrets.
       - name: Upload preview version
         id: preview
         if: >-
           github.event_name == 'pull_request' &&
+          github.event.pull_request.user.login != 'dependabot[bot]' &&
           github.event.pull_request.head.repo.full_name == github.repository
         run: |
           npx wrangler versions upload --message "PR #$PR_NUMBER @ ${HEAD_SHA:0:7}"
