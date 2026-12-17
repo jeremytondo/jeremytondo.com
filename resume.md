@@ -22,7 +22,7 @@ Engineering, creative, and business teams speak different languages and don't al
 
 ### Make AI impactful
 
-I believe AI is the future of how we create, and the key to great work is helping people learn to use it well. Alongside getting hands-on with prototypes and internal tools, I put practical systems in place for agentic coding and help creative, technical, and non-technical teams explore and experiment together.
+I believe AI is the future of how we create, and the key to great work is helping people learn to use it well. Alongside getting hands-on, I put practical systems in place for agentic coding and help creative, technical, and non-technical teams explore and experiment together.
 
 ## What I've accomplished
 
